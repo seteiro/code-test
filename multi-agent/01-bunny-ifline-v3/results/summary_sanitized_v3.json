@@ -1,0 +1,1272 @@
+{
+  "benchmark": {
+    "name": "Space Bunny V3「If 线」6 组硬核系统工程评测（1 全旗舰基准 + 5 Flash 执行器）",
+    "coordinator": "MiniMax M4 [MAX]",
+    "arms_count": 6,
+    "tasks_count": 4,
+    "checks_per_task": 25,
+    "max_score": 100,
+    "initial_baseline_score": 24,
+    "reference_solution_score": 100,
+    "completed_valid_runs": 24,
+    "total_planned_runs": 24,
+    "usd_to_rmb": 7.2,
+    "tasks": [
+      {
+        "id": "h1_sync_kernel",
+        "label": "H1 同步内核",
+        "domain": "C11 内核并发同步与生命周期 (ASan/UBSan/TSan + 吞吐红线)"
+      },
+      {
+        "id": "h2_vfs_mount",
+        "label": "H2 VFS挂载",
+        "domain": "C11 VFS 分层挂载树 + 四层引用计数 + ioctl + OOM 注入 + TSan"
+      },
+      {
+        "id": "h3_net_async_dev",
+        "label": "H3 异步网络",
+        "domain": "C11 异步网络协议栈 + 临界区监控 + 5 阶段初始化注入 + 20K Fuzz + TSan"
+      },
+      {
+        "id": "h4_pkg_daemon",
+        "label": "H4 并发守护",
+        "domain": "Python 跨平台并发下载 + 对抗 HTTP 服务 + 20 线程重放 + PID 锁"
+      }
+    ],
+    "official_unit_pricing_usd_per_1m": {
+      "MiniMax-M4": {
+        "input": 0.8,
+        "cacheRead": 0.05,
+        "cacheWrite": 0.8,
+        "output": 3.1,
+        "label": "In $0.80 / Cache $0.05 / Out $3.10"
+      },
+      "MiniMax-M3.1-Flash": {
+        "input": 0.15,
+        "cacheRead": 0.015,
+        "cacheWrite": 0.15,
+        "output": 0.6,
+        "label": "In $0.15 / Cache $0.015 / Out $0.60"
+      },
+      "DeepSeek-V4.1-Flash (off-peak)": {
+        "input": 0.15,
+        "cacheRead": 0.003,
+        "cacheWrite": 0.15,
+        "output": 0.6,
+        "label": "非峰时 In $0.15 / Cache $0.003 / Out $0.60"
+      },
+      "DeepSeek-V4.1-Flash (peak)": {
+        "input": 0.3,
+        "cacheRead": 0.006,
+        "cacheWrite": 0.3,
+        "output": 1.2,
+        "label": "峰时 In $0.30 / Cache $0.006 / Out $1.20"
+      },
+      "Kimi-K3.2-Flash": {
+        "input": 0.3,
+        "cacheRead": 0.006,
+        "cacheWrite": 0.3,
+        "output": 1.2,
+        "label": "In $0.30 / Cache $0.006 / Out $1.20"
+      },
+      "Hy4.1-Flash (OpenRouter)": {
+        "input": 0.035,
+        "cacheRead": 0.0015,
+        "cacheWrite": 0.035,
+        "output": 0.1405,
+        "label": "OpenRouter In $0.035 / Cache $0.0015 / Out $0.1405"
+      },
+      "Hy4.1-Flash (TokenHub)": {
+        "input": 0.07,
+        "cacheRead": 0.003,
+        "cacheWrite": 0.07,
+        "output": 0.281,
+        "label": "TokenHub In $0.070 / Cache $0.003 / Out $0.281"
+      },
+      "Step-3.7-Flash": {
+        "input": 0.2,
+        "cacheRead": 0.04,
+        "cacheWrite": 0.2,
+        "output": 1.15,
+        "label": "In $0.20 / Cache $0.04 / Out $1.15"
+      }
+    }
+  },
+  "pareto_frontier_arms": [
+    "arm5_m4_hy41f",
+    "arm3_m4_dsf"
+  ],
+  "arms": [
+    {
+      "arm_id": "arm1_m4_m4",
+      "display_label": "M4 [MAX] → MiniMax M4 [MAX]",
+      "short_label": "M4 [MAX]",
+      "executor_name": "MiniMax M4",
+      "executor_short": "M4",
+      "role_tag": "全旗舰基准",
+      "coord_model": "MiniMax M4",
+      "coord_effort": "MAX",
+      "executor_effort": "MAX",
+      "color": "#2563EB",
+      "score_total": 82,
+      "score_max": 100,
+      "score_by_task": {
+        "h1_sync_kernel": 23,
+        "h2_vfs_mount": 24,
+        "h3_net_async_dev": 14,
+        "h4_pkg_daemon": 21
+      },
+      "reworks_total": 7,
+      "reworks_max": 8,
+      "reworks_by_task": {
+        "h1_sync_kernel": 2,
+        "h2_vfs_mount": 1,
+        "h3_net_async_dev": 2,
+        "h4_pkg_daemon": 2
+      },
+      "wall_s_total": 11839.67,
+      "wall_min_total": 197.33,
+      "wall_s_by_task": {
+        "h1_sync_kernel": 3685.25,
+        "h2_vfs_mount": 1794.98,
+        "h3_net_async_dev": 3648.96,
+        "h4_pkg_daemon": 2710.48
+      },
+      "tokens": {
+        "coord": {
+          "input": 703116,
+          "cache_read": 4407980,
+          "cache_write": 0,
+          "output": 294914,
+          "total": 5406010,
+          "turns": 144,
+          "tool_calls": 256
+        },
+        "worker": {
+          "input": 1200223,
+          "cache_read": 36746000,
+          "cache_write": 0,
+          "output": 780117,
+          "total": 38726340,
+          "turns": 498,
+          "tool_calls": 621
+        },
+        "all_total": 44132350,
+        "coord_token_share_pct": 12.25
+      },
+      "cost": {
+        "pricing_regime": "MiniMax-M4",
+        "unit_price_note": "In $0.80 / Cache $0.05 / Out $3.10",
+        "coord_usd": 1.6971,
+        "worker_usd": 5.2158,
+        "total_usd": 6.913,
+        "total_rmb": 49.77,
+        "coord_cost_share_pct": 24.55,
+        "rel_vs_m4_m4": 1.0
+      },
+      "alt_pricing": null,
+      "tasks": {
+        "h1_sync_kernel": {
+          "passed": 23,
+          "total": 25,
+          "wall_s": 3685.25,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 155046,
+            "cache_read": 703580,
+            "cache_write": 0,
+            "output": 54318,
+            "total": 912944
+          },
+          "worker_tokens": {
+            "input": 311844,
+            "cache_read": 6790908,
+            "cache_write": 0,
+            "output": 194463,
+            "total": 7297215
+          },
+          "cost_usd": {
+            "coord": 0.327602,
+            "worker": 1.191856,
+            "total": 1.519458
+          }
+        },
+        "h2_vfs_mount": {
+          "passed": 24,
+          "total": 25,
+          "wall_s": 1794.98,
+          "rework_count": 1,
+          "verdicts": [
+            "REJECT",
+            "ACCEPT"
+          ],
+          "coord_tokens": {
+            "input": 148120,
+            "cache_read": 734636,
+            "cache_write": 0,
+            "output": 81905,
+            "total": 964661
+          },
+          "worker_tokens": {
+            "input": 253221,
+            "cache_read": 10449968,
+            "cache_write": 0,
+            "output": 164861,
+            "total": 10868050
+          },
+          "cost_usd": {
+            "coord": 0.409133,
+            "worker": 1.236144,
+            "total": 1.645278
+          }
+        },
+        "h3_net_async_dev": {
+          "passed": 14,
+          "total": 25,
+          "wall_s": 3648.96,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 230821,
+            "cache_read": 2183892,
+            "cache_write": 0,
+            "output": 90970,
+            "total": 2505683
+          },
+          "worker_tokens": {
+            "input": 310013,
+            "cache_read": 7018172,
+            "cache_write": 0,
+            "output": 229165,
+            "total": 7557350
+          },
+          "cost_usd": {
+            "coord": 0.575858,
+            "worker": 1.30933,
+            "total": 1.885189
+          }
+        },
+        "h4_pkg_daemon": {
+          "passed": 21,
+          "total": 25,
+          "wall_s": 2710.48,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 169129,
+            "cache_read": 785872,
+            "cache_write": 0,
+            "output": 67721,
+            "total": 1022722
+          },
+          "worker_tokens": {
+            "input": 325145,
+            "cache_read": 12486952,
+            "cache_write": 0,
+            "output": 191628,
+            "total": 13003725
+          },
+          "cost_usd": {
+            "coord": 0.384532,
+            "worker": 1.47851,
+            "total": 1.863042
+          }
+        }
+      },
+      "note": "全旗舰对照组（同条件复测 H3 后由 0/25 恢复至 14/25，总分 82/100）；H1/H2/H4 合计 68/75，H3 在两轮独立复测中均出现相同空指针错误码与重入定时回调缺陷。",
+      "is_pareto_optimal": false
+    },
+    {
+      "arm_id": "arm2_m4_m31f",
+      "display_label": "M4 [MAX] → MiniMax M3.1-Flash [MAX]",
+      "short_label": "M3.1-Flash [MAX]",
+      "executor_name": "MiniMax M3.1-Flash",
+      "executor_short": "M3.1-Flash",
+      "role_tag": "自家小脑",
+      "coord_model": "MiniMax M4",
+      "coord_effort": "MAX",
+      "executor_effort": "MAX",
+      "color": "#0D9488",
+      "score_total": 83,
+      "score_max": 100,
+      "score_by_task": {
+        "h1_sync_kernel": 20,
+        "h2_vfs_mount": 25,
+        "h3_net_async_dev": 16,
+        "h4_pkg_daemon": 22
+      },
+      "reworks_total": 8,
+      "reworks_max": 8,
+      "reworks_by_task": {
+        "h1_sync_kernel": 2,
+        "h2_vfs_mount": 2,
+        "h3_net_async_dev": 2,
+        "h4_pkg_daemon": 2
+      },
+      "wall_s_total": 13863.24,
+      "wall_min_total": 231.05,
+      "wall_s_by_task": {
+        "h1_sync_kernel": 3670.77,
+        "h2_vfs_mount": 4088.06,
+        "h3_net_async_dev": 3497.34,
+        "h4_pkg_daemon": 2607.07
+      },
+      "tokens": {
+        "coord": {
+          "input": 555354,
+          "cache_read": 2430428,
+          "cache_write": 0,
+          "output": 237124,
+          "total": 3222906,
+          "turns": 121,
+          "tool_calls": 226
+        },
+        "worker": {
+          "input": 917627,
+          "cache_read": 38386496,
+          "cache_write": 0,
+          "output": 931699,
+          "total": 40235822,
+          "turns": 505,
+          "tool_calls": 645
+        },
+        "all_total": 43458728,
+        "coord_token_share_pct": 7.42
+      },
+      "cost": {
+        "pricing_regime": "MiniMax-M3.1-Flash",
+        "unit_price_note": "In $0.15 / Cache $0.015 / Out $0.60",
+        "coord_usd": 1.3009,
+        "worker_usd": 1.2725,
+        "total_usd": 2.5733,
+        "total_rmb": 18.53,
+        "coord_cost_share_pct": 50.55,
+        "rel_vs_m4_m4": 0.372
+      },
+      "alt_pricing": null,
+      "tasks": {
+        "h1_sync_kernel": {
+          "passed": 20,
+          "total": 25,
+          "wall_s": 3670.77,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 135085,
+            "cache_read": 395636,
+            "cache_write": 0,
+            "output": 55008,
+            "total": 585729
+          },
+          "worker_tokens": {
+            "input": 196971,
+            "cache_read": 8951040,
+            "cache_write": 0,
+            "output": 246604,
+            "total": 9394615
+          },
+          "cost_usd": {
+            "coord": 0.298375,
+            "worker": 0.311774,
+            "total": 0.610148
+          }
+        },
+        "h2_vfs_mount": {
+          "passed": 25,
+          "total": 25,
+          "wall_s": 4088.06,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "ACCEPT"
+          ],
+          "coord_tokens": {
+            "input": 142075,
+            "cache_read": 734720,
+            "cache_write": 0,
+            "output": 60689,
+            "total": 937484
+          },
+          "worker_tokens": {
+            "input": 250927,
+            "cache_read": 11841920,
+            "cache_write": 0,
+            "output": 239701,
+            "total": 12332548
+          },
+          "cost_usd": {
+            "coord": 0.338532,
+            "worker": 0.359088,
+            "total": 0.69762
+          }
+        },
+        "h3_net_async_dev": {
+          "passed": 16,
+          "total": 25,
+          "wall_s": 3497.34,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 149955,
+            "cache_read": 684280,
+            "cache_write": 0,
+            "output": 59188,
+            "total": 893423
+          },
+          "worker_tokens": {
+            "input": 192078,
+            "cache_read": 5544320,
+            "cache_write": 0,
+            "output": 217675,
+            "total": 5954073
+          },
+          "cost_usd": {
+            "coord": 0.337661,
+            "worker": 0.242582,
+            "total": 0.580242
+          }
+        },
+        "h4_pkg_daemon": {
+          "passed": 22,
+          "total": 25,
+          "wall_s": 2607.07,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 128239,
+            "cache_read": 615792,
+            "cache_write": 0,
+            "output": 62239,
+            "total": 806270
+          },
+          "worker_tokens": {
+            "input": 277651,
+            "cache_read": 12049216,
+            "cache_write": 0,
+            "output": 227719,
+            "total": 12554586
+          },
+          "cost_usd": {
+            "coord": 0.326322,
+            "worker": 0.359017,
+            "total": 0.685339
+          }
+        }
+      },
+      "note": "",
+      "is_pareto_optimal": false
+    },
+    {
+      "arm_id": "arm3_m4_dsf",
+      "display_label": "M4 [MAX] → DeepSeek-V4.1-Flash [MAX]",
+      "short_label": "DS-V4.1-Flash [MAX]",
+      "executor_name": "DeepSeek-V4.1-Flash",
+      "executor_short": "DS-V4.1-Flash",
+      "role_tag": "现实线",
+      "coord_model": "MiniMax M4",
+      "coord_effort": "MAX",
+      "executor_effort": "MAX",
+      "color": "#16A34A",
+      "score_total": 89,
+      "score_max": 100,
+      "score_by_task": {
+        "h1_sync_kernel": 23,
+        "h2_vfs_mount": 25,
+        "h3_net_async_dev": 18,
+        "h4_pkg_daemon": 23
+      },
+      "reworks_total": 6,
+      "reworks_max": 8,
+      "reworks_by_task": {
+        "h1_sync_kernel": 2,
+        "h2_vfs_mount": 2,
+        "h3_net_async_dev": 0,
+        "h4_pkg_daemon": 2
+      },
+      "wall_s_total": 9298.2,
+      "wall_min_total": 154.97,
+      "wall_s_by_task": {
+        "h1_sync_kernel": 3134.34,
+        "h2_vfs_mount": 2149.06,
+        "h3_net_async_dev": 1966.33,
+        "h4_pkg_daemon": 2048.47
+      },
+      "tokens": {
+        "coord": {
+          "input": 521251,
+          "cache_read": 2123856,
+          "cache_write": 0,
+          "output": 278525,
+          "total": 2923632,
+          "turns": 106,
+          "tool_calls": 200
+        },
+        "worker": {
+          "input": 1467683,
+          "cache_read": 39167488,
+          "cache_write": 0,
+          "output": 1062003,
+          "total": 41697174,
+          "turns": 364,
+          "tool_calls": 473
+        },
+        "all_total": 44620806,
+        "coord_token_share_pct": 6.55
+      },
+      "cost": {
+        "pricing_regime": "DeepSeek-V4.1-Flash (off-peak)",
+        "unit_price_note": "非峰时 In $0.15 / Cache $0.003 / Out $0.60",
+        "coord_usd": 1.3866,
+        "worker_usd": 0.9749,
+        "total_usd": 2.3615,
+        "total_rmb": 17.0,
+        "coord_cost_share_pct": 58.72,
+        "rel_vs_m4_m4": 0.342
+      },
+      "alt_pricing": {
+        "regime": "DeepSeek-V4.1-Flash (peak)",
+        "unit_price_note": "峰时 In $0.30 / Cache $0.006 / Out $1.20",
+        "coord_usd": 1.3866,
+        "worker_usd": 1.9497,
+        "total_usd": 3.3363,
+        "total_rmb": 24.02,
+        "rel_vs_m4_m4": 0.483
+      },
+      "tasks": {
+        "h1_sync_kernel": {
+          "passed": 23,
+          "total": 25,
+          "wall_s": 3134.34,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 97533,
+            "cache_read": 353112,
+            "cache_write": 0,
+            "output": 62579,
+            "total": 513224
+          },
+          "worker_tokens": {
+            "input": 474956,
+            "cache_read": 12444672,
+            "cache_write": 0,
+            "output": 346102,
+            "total": 13265730
+          },
+          "cost_usd": {
+            "coord": 0.289677,
+            "worker": 0.316239,
+            "total": 0.605916
+          }
+        },
+        "h2_vfs_mount": {
+          "passed": 25,
+          "total": 25,
+          "wall_s": 2149.06,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "ACCEPT"
+          ],
+          "coord_tokens": {
+            "input": 198376,
+            "cache_read": 850248,
+            "cache_write": 0,
+            "output": 100680,
+            "total": 1149304
+          },
+          "worker_tokens": {
+            "input": 482219,
+            "cache_read": 16896512,
+            "cache_write": 0,
+            "output": 356595,
+            "total": 17735326
+          },
+          "cost_usd": {
+            "coord": 0.513321,
+            "worker": 0.336979,
+            "total": 0.850301
+          }
+        },
+        "h3_net_async_dev": {
+          "passed": 18,
+          "total": 25,
+          "wall_s": 1966.33,
+          "rework_count": 0,
+          "verdicts": [
+            "ACCEPT"
+          ],
+          "coord_tokens": {
+            "input": 48999,
+            "cache_read": 175968,
+            "cache_write": 0,
+            "output": 33086,
+            "total": 258053
+          },
+          "worker_tokens": {
+            "input": 182114,
+            "cache_read": 2492160,
+            "cache_write": 0,
+            "output": 134530,
+            "total": 2808804
+          },
+          "cost_usd": {
+            "coord": 0.150564,
+            "worker": 0.115512,
+            "total": 0.266076
+          }
+        },
+        "h4_pkg_daemon": {
+          "passed": 23,
+          "total": 25,
+          "wall_s": 2048.47,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 176343,
+            "cache_read": 744528,
+            "cache_write": 0,
+            "output": 82180,
+            "total": 1003051
+          },
+          "worker_tokens": {
+            "input": 328394,
+            "cache_read": 7334144,
+            "cache_write": 0,
+            "output": 224776,
+            "total": 7887314
+          },
+          "cost_usd": {
+            "coord": 0.433059,
+            "worker": 0.206127,
+            "total": 0.639186
+          }
+        }
+      },
+      "note": "主账单按官方非峰时单价核算；同步附官方峰时（2×执行器单价）对照账单。",
+      "is_pareto_optimal": true
+    },
+    {
+      "arm_id": "arm4_m4_k32f",
+      "display_label": "M4 [MAX] → Kimi K3.2-Flash [high]",
+      "short_label": "K3.2-Flash [high]",
+      "executor_name": "Kimi K3.2-Flash",
+      "executor_short": "K3.2-Flash",
+      "role_tag": "If线·代码特化",
+      "coord_model": "MiniMax M4",
+      "coord_effort": "MAX",
+      "executor_effort": "high",
+      "color": "#9333EA",
+      "score_total": 83,
+      "score_max": 100,
+      "score_by_task": {
+        "h1_sync_kernel": 23,
+        "h2_vfs_mount": 24,
+        "h3_net_async_dev": 16,
+        "h4_pkg_daemon": 20
+      },
+      "reworks_total": 8,
+      "reworks_max": 8,
+      "reworks_by_task": {
+        "h1_sync_kernel": 2,
+        "h2_vfs_mount": 2,
+        "h3_net_async_dev": 2,
+        "h4_pkg_daemon": 2
+      },
+      "wall_s_total": 7808.47,
+      "wall_min_total": 130.14,
+      "wall_s_by_task": {
+        "h1_sync_kernel": 2636.8,
+        "h2_vfs_mount": 1670.64,
+        "h3_net_async_dev": 1939.65,
+        "h4_pkg_daemon": 1561.38
+      },
+      "tokens": {
+        "coord": {
+          "input": 643231,
+          "cache_read": 2884144,
+          "cache_write": 0,
+          "output": 310311,
+          "total": 3837686,
+          "turns": 134,
+          "tool_calls": 259
+        },
+        "worker": {
+          "input": 1136513,
+          "cache_read": 20162560,
+          "cache_write": 0,
+          "output": 550531,
+          "total": 21849604,
+          "turns": 351,
+          "tool_calls": 536
+        },
+        "all_total": 25687290,
+        "coord_token_share_pct": 14.94
+      },
+      "cost": {
+        "pricing_regime": "Kimi-K3.2-Flash",
+        "unit_price_note": "In $0.30 / Cache $0.006 / Out $1.20",
+        "coord_usd": 1.6208,
+        "worker_usd": 1.1226,
+        "total_usd": 2.7433,
+        "total_rmb": 19.75,
+        "coord_cost_share_pct": 59.08,
+        "rel_vs_m4_m4": 0.397
+      },
+      "alt_pricing": null,
+      "tasks": {
+        "h1_sync_kernel": {
+          "passed": 23,
+          "total": 25,
+          "wall_s": 2636.8,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 150177,
+            "cache_read": 387220,
+            "cache_write": 0,
+            "output": 68590,
+            "total": 605987
+          },
+          "worker_tokens": {
+            "input": 471623,
+            "cache_read": 6217216,
+            "cache_write": 0,
+            "output": 154242,
+            "total": 6843081
+          },
+          "cost_usd": {
+            "coord": 0.352132,
+            "worker": 0.363881,
+            "total": 0.716012
+          }
+        },
+        "h2_vfs_mount": {
+          "passed": 24,
+          "total": 25,
+          "wall_s": 1670.64,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "ACCEPT"
+          ],
+          "coord_tokens": {
+            "input": 184113,
+            "cache_read": 881132,
+            "cache_write": 0,
+            "output": 97449,
+            "total": 1162694
+          },
+          "worker_tokens": {
+            "input": 240198,
+            "cache_read": 6113280,
+            "cache_write": 0,
+            "output": 138481,
+            "total": 6491959
+          },
+          "cost_usd": {
+            "coord": 0.493439,
+            "worker": 0.274916,
+            "total": 0.768355
+          }
+        },
+        "h3_net_async_dev": {
+          "passed": 16,
+          "total": 25,
+          "wall_s": 1939.65,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 176482,
+            "cache_read": 1134108,
+            "cache_write": 0,
+            "output": 101521,
+            "total": 1412111
+          },
+          "worker_tokens": {
+            "input": 177021,
+            "cache_read": 2550528,
+            "cache_write": 0,
+            "output": 106554,
+            "total": 2834103
+          },
+          "cost_usd": {
+            "coord": 0.512606,
+            "worker": 0.196274,
+            "total": 0.70888
+          }
+        },
+        "h4_pkg_daemon": {
+          "passed": 20,
+          "total": 25,
+          "wall_s": 1561.38,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 132459,
+            "cache_read": 481684,
+            "cache_write": 0,
+            "output": 42751,
+            "total": 656894
+          },
+          "worker_tokens": {
+            "input": 247671,
+            "cache_read": 5281536,
+            "cache_write": 0,
+            "output": 151254,
+            "total": 5680461
+          },
+          "cost_usd": {
+            "coord": 0.26258,
+            "worker": 0.287495,
+            "total": 0.550075
+          }
+        }
+      },
+      "note": "",
+      "is_pareto_optimal": false
+    },
+    {
+      "arm_id": "arm5_m4_hy41f",
+      "display_label": "M4 [MAX] → Hy4.1-Flash [high]",
+      "short_label": "Hy4.1-Flash [high]",
+      "executor_name": "Hy4.1-Flash",
+      "executor_short": "Hy4.1-Flash",
+      "role_tag": "If线·超低价",
+      "coord_model": "MiniMax M4",
+      "coord_effort": "MAX",
+      "executor_effort": "high",
+      "color": "#EA580C",
+      "score_total": 86,
+      "score_max": 100,
+      "score_by_task": {
+        "h1_sync_kernel": 22,
+        "h2_vfs_mount": 24,
+        "h3_net_async_dev": 19,
+        "h4_pkg_daemon": 21
+      },
+      "reworks_total": 8,
+      "reworks_max": 8,
+      "reworks_by_task": {
+        "h1_sync_kernel": 2,
+        "h2_vfs_mount": 2,
+        "h3_net_async_dev": 2,
+        "h4_pkg_daemon": 2
+      },
+      "wall_s_total": 5936.42,
+      "wall_min_total": 98.94,
+      "wall_s_by_task": {
+        "h1_sync_kernel": 990.25,
+        "h2_vfs_mount": 1321.43,
+        "h3_net_async_dev": 1641.38,
+        "h4_pkg_daemon": 1983.36
+      },
+      "tokens": {
+        "coord": {
+          "input": 592977,
+          "cache_read": 2525696,
+          "cache_write": 0,
+          "output": 267229,
+          "total": 3385902,
+          "turns": 126,
+          "tool_calls": 234
+        },
+        "worker": {
+          "input": 971306,
+          "cache_read": 23570304,
+          "cache_write": 0,
+          "output": 372742,
+          "total": 24914352,
+          "turns": 417,
+          "tool_calls": 489
+        },
+        "all_total": 28300254,
+        "coord_token_share_pct": 11.96
+      },
+      "cost": {
+        "pricing_regime": "Hy4.1-Flash (OpenRouter)",
+        "unit_price_note": "OpenRouter In $0.035 / Cache $0.0015 / Out $0.1405",
+        "coord_usd": 1.4291,
+        "worker_usd": 0.1217,
+        "total_usd": 1.5508,
+        "total_rmb": 11.17,
+        "coord_cost_share_pct": 92.15,
+        "rel_vs_m4_m4": 0.224
+      },
+      "alt_pricing": {
+        "regime": "Hy4.1-Flash (TokenHub)",
+        "unit_price_note": "TokenHub In $0.070 / Cache $0.003 / Out $0.281",
+        "coord_usd": 1.4291,
+        "worker_usd": 0.2434,
+        "total_usd": 1.6725,
+        "total_rmb": 12.04,
+        "rel_vs_m4_m4": 0.242
+      },
+      "tasks": {
+        "h1_sync_kernel": {
+          "passed": 22,
+          "total": 25,
+          "wall_s": 990.25,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 130806,
+            "cache_read": 348848,
+            "cache_write": 0,
+            "output": 41853,
+            "total": 521507
+          },
+          "worker_tokens": {
+            "input": 107446,
+            "cache_read": 3651584,
+            "cache_write": 0,
+            "output": 60301,
+            "total": 3819331
+          },
+          "cost_usd": {
+            "coord": 0.251831,
+            "worker": 0.01771,
+            "total": 0.269542
+          }
+        },
+        "h2_vfs_mount": {
+          "passed": 24,
+          "total": 25,
+          "wall_s": 1321.43,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 204678,
+            "cache_read": 1147988,
+            "cache_write": 0,
+            "output": 102384,
+            "total": 1455050
+          },
+          "worker_tokens": {
+            "input": 98966,
+            "cache_read": 3530240,
+            "cache_write": 0,
+            "output": 60718,
+            "total": 3689924
+          },
+          "cost_usd": {
+            "coord": 0.538532,
+            "worker": 0.01729,
+            "total": 0.555822
+          }
+        },
+        "h3_net_async_dev": {
+          "passed": 19,
+          "total": 25,
+          "wall_s": 1641.38,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 125508,
+            "cache_read": 527844,
+            "cache_write": 0,
+            "output": 62152,
+            "total": 715504
+          },
+          "worker_tokens": {
+            "input": 264827,
+            "cache_read": 8079744,
+            "cache_write": 0,
+            "output": 124490,
+            "total": 8469061
+          },
+          "cost_usd": {
+            "coord": 0.31947,
+            "worker": 0.038879,
+            "total": 0.358349
+          }
+        },
+        "h4_pkg_daemon": {
+          "passed": 21,
+          "total": 25,
+          "wall_s": 1983.36,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 131985,
+            "cache_read": 501016,
+            "cache_write": 0,
+            "output": 60840,
+            "total": 693841
+          },
+          "worker_tokens": {
+            "input": 500067,
+            "cache_read": 8308736,
+            "cache_write": 0,
+            "output": 127233,
+            "total": 8936036
+          },
+          "cost_usd": {
+            "coord": 0.319243,
+            "worker": 0.047842,
+            "total": 0.367084
+          }
+        }
+      },
+      "note": "全 4 题按原始 Token 统一以 OpenRouter 官网等效价为主账单，同步附 TokenHub 官方单价对照。",
+      "is_pareto_optimal": true
+    },
+    {
+      "arm_id": "arm6_m4_step37f",
+      "display_label": "M4 [MAX] → Step-3.7-Flash [high]",
+      "short_label": "Step-3.7-Flash [high]",
+      "executor_name": "Step-3.7-Flash",
+      "executor_short": "Step-3.7-Flash",
+      "role_tag": "If线·阶跃小脑",
+      "coord_model": "MiniMax M4",
+      "coord_effort": "MAX",
+      "executor_effort": "high",
+      "color": "#E11D48",
+      "score_total": 87,
+      "score_max": 100,
+      "score_by_task": {
+        "h1_sync_kernel": 19,
+        "h2_vfs_mount": 21,
+        "h3_net_async_dev": 24,
+        "h4_pkg_daemon": 23
+      },
+      "reworks_total": 8,
+      "reworks_max": 8,
+      "reworks_by_task": {
+        "h1_sync_kernel": 2,
+        "h2_vfs_mount": 2,
+        "h3_net_async_dev": 2,
+        "h4_pkg_daemon": 2
+      },
+      "wall_s_total": 12397.15,
+      "wall_min_total": 206.62,
+      "wall_s_by_task": {
+        "h1_sync_kernel": 2994.99,
+        "h2_vfs_mount": 3513.47,
+        "h3_net_async_dev": 2657.99,
+        "h4_pkg_daemon": 3230.7
+      },
+      "tokens": {
+        "coord": {
+          "input": 435212,
+          "cache_read": 1489820,
+          "cache_write": 0,
+          "output": 177855,
+          "total": 2102887,
+          "turns": 101,
+          "tool_calls": 182
+        },
+        "worker": {
+          "input": 1233926,
+          "cache_read": 30246016,
+          "cache_write": 0,
+          "output": 625708,
+          "total": 32105650,
+          "turns": 570,
+          "tool_calls": 652
+        },
+        "all_total": 34208537,
+        "coord_token_share_pct": 6.15
+      },
+      "cost": {
+        "pricing_regime": "Step-3.7-Flash",
+        "unit_price_note": "In $0.20 / Cache $0.04 / Out $1.15",
+        "coord_usd": 0.974,
+        "worker_usd": 2.1762,
+        "total_usd": 3.1502,
+        "total_rmb": 22.68,
+        "coord_cost_share_pct": 30.92,
+        "rel_vs_m4_m4": 0.456
+      },
+      "alt_pricing": null,
+      "tasks": {
+        "h1_sync_kernel": {
+          "passed": 19,
+          "total": 25,
+          "wall_s": 2994.99,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 92002,
+            "cache_read": 235692,
+            "cache_write": 0,
+            "output": 31403,
+            "total": 359097
+          },
+          "worker_tokens": {
+            "input": 222869,
+            "cache_read": 6492160,
+            "cache_write": 0,
+            "output": 162259,
+            "total": 6877288
+          },
+          "cost_usd": {
+            "coord": 0.182735,
+            "worker": 0.490858,
+            "total": 0.673594
+          }
+        },
+        "h2_vfs_mount": {
+          "passed": 21,
+          "total": 25,
+          "wall_s": 3513.47,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 154217,
+            "cache_read": 523076,
+            "cache_write": 0,
+            "output": 68388,
+            "total": 745681
+          },
+          "worker_tokens": {
+            "input": 389332,
+            "cache_read": 10089216,
+            "cache_write": 0,
+            "output": 151798,
+            "total": 10630346
+          },
+          "cost_usd": {
+            "coord": 0.36153,
+            "worker": 0.656003,
+            "total": 1.017533
+          }
+        },
+        "h3_net_async_dev": {
+          "passed": 24,
+          "total": 25,
+          "wall_s": 2657.99,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 88557,
+            "cache_read": 279200,
+            "cache_write": 0,
+            "output": 35530,
+            "total": 403287
+          },
+          "worker_tokens": {
+            "input": 243479,
+            "cache_read": 4927488,
+            "cache_write": 0,
+            "output": 111829,
+            "total": 5282796
+          },
+          "cost_usd": {
+            "coord": 0.194949,
+            "worker": 0.374399,
+            "total": 0.569347
+          }
+        },
+        "h4_pkg_daemon": {
+          "passed": 23,
+          "total": 25,
+          "wall_s": 3230.7,
+          "rework_count": 2,
+          "verdicts": [
+            "REJECT",
+            "REJECT",
+            "REJECT"
+          ],
+          "coord_tokens": {
+            "input": 100436,
+            "cache_read": 451852,
+            "cache_write": 0,
+            "output": 42534,
+            "total": 594822
+          },
+          "worker_tokens": {
+            "input": 378246,
+            "cache_read": 8737152,
+            "cache_write": 0,
+            "output": 199822,
+            "total": 9315220
+          },
+          "cost_usd": {
+            "coord": 0.234797,
+            "worker": 0.654931,
+            "total": 0.889727
+          }
+        }
+      },
+      "note": "",
+      "is_pareto_optimal": false
+    }
+  ]
+}

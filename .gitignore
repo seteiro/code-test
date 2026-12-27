@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.o
+*.a
+*.so
+*.dylib
+*.dSYM/
+.DS_Store
+runs/
+logs/
+*.tmp
+.venv/
