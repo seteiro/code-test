@@ -1,0 +1,1431 @@
+{
+  "benchmark": "Space Bunny V4 — 大脑互换硬核对照实验 (Brain Swap Benchmark)",
+  "date": "2026-12-28",
+  "fixed_executor": "DeepSeek-V4.1-Flash [MAX]",
+  "effort_policy": "全部 8 组大脑与固定执行器均实测最高推理档位 [MAX]（零降档）",
+  "suite": {
+    "tasks": 4,
+    "checks_per_task": 25,
+    "max_score": 100,
+    "starter_baseline_score": 20,
+    "reference_solution_score": 100,
+    "max_reworks_per_task": 1,
+    "isolation": "macOS Seatbelt kernel sandbox (default-deny write) + read-only locked tasks/graders + silent R1/Final snapshot grading"
+  },
+  "fx_rate_usd_to_rmb": 7.2,
+  "pricing_basis": "全部按各模型 2026-12 官网等效 API 标准单价折算（DeepSeek 系列主图按非峰时官价，另附峰时 2× 账单对比）",
+  "arms": [
+    {
+      "arm_id": "brain0_dsf_self",
+      "brain_name": "DS-V4.1-Flash",
+      "short": "DS-V4.1-Flash (自对照)",
+      "display_name": "DS-V4.1-Flash [MAX]",
+      "effort": "MAX",
+      "tier": "control",
+      "tier_zh": "纯小脑自对照",
+      "color": "#475569",
+      "marker": "D",
+      "pricing_note": "官网非峰时 $0.15/$0.003/$0.60 (峰时2×)",
+      "r1_total": 88,
+      "final_total": 88,
+      "max_score": 100,
+      "review_lift_total": 0,
+      "net_lift_vs_control": 0,
+      "rework_total": 3,
+      "rework_max": 4,
+      "wall_min": 98.58,
+      "avg_brief_chars": 4066.5,
+      "total_diff_added": 4486,
+      "total_diff_deleted": 756,
+      "tokens": {
+        "coord": {
+          "input": 355343,
+          "cacheRead": 805376,
+          "cacheWrite": 0,
+          "output": 478273,
+          "turns": 43,
+          "tool_calls": 98
+        },
+        "worker": {
+          "input": 902311,
+          "cacheRead": 21634304,
+          "cacheWrite": 0,
+          "output": 721549,
+          "turns": 214,
+          "tool_calls": 267
+        },
+        "coord_total": 1638992,
+        "worker_total": 23258164,
+        "all_total": 24897156,
+        "coord_share_pct": 6.58
+      },
+      "cost": {
+        "coord_usd": 0.3427,
+        "worker_usd": 0.6332,
+        "total_usd": 0.9759,
+        "total_rmb": 7.03,
+        "coord_cost_share_pct": 35.12,
+        "total_usd_ds_peak": 1.9517,
+        "total_rmb_ds_peak": 14.05
+      },
+      "tasks": [
+        {
+          "task_id": "q1_ssa_compiler",
+          "task_label": "Q1 SSA 编译器",
+          "r1_passed": 24,
+          "final_passed": 24,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 1,
+          "wall_s": 2110.4,
+          "brief_chars": 3480,
+          "diff_added": 1752,
+          "diff_deleted": 243,
+          "failed_r1": [
+            "sccp_constant_diamond"
+          ],
+          "failed_final": [
+            "sccp_constant_diamond"
+          ],
+          "coord_usd": 0.089737,
+          "worker_usd": 0.21081,
+          "total_usd": 0.300547,
+          "total_usd_ds_peak": 0.601094
+        },
+        {
+          "task_id": "q2_bptree_tx",
+          "task_label": "Q2 B+Tree WAL",
+          "r1_passed": 23,
+          "final_passed": 23,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 1,
+          "wall_s": 1233.48,
+          "brief_chars": 4405,
+          "diff_added": 1223,
+          "diff_deleted": 121,
+          "failed_r1": [
+            "torn_wal_tail",
+            "tsan_six_thread_workload"
+          ],
+          "failed_final": [
+            "torn_wal_tail",
+            "tsan_six_thread_workload"
+          ],
+          "coord_usd": 0.088232,
+          "worker_usd": 0.150282,
+          "total_usd": 0.238514,
+          "total_usd_ds_peak": 0.477028
+        },
+        {
+          "task_id": "q3_lf_skiplist",
+          "task_label": "Q3 EBR 并发跳表",
+          "r1_passed": 23,
+          "final_passed": 23,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 0,
+          "wall_s": 1211.12,
+          "brief_chars": 4236,
+          "diff_added": 731,
+          "diff_deleted": 115,
+          "failed_r1": [
+            "reclaim_with_active_reader",
+            "release_six_thread_scaling"
+          ],
+          "failed_final": [
+            "reclaim_with_active_reader",
+            "release_six_thread_scaling"
+          ],
+          "coord_usd": 0.04466,
+          "worker_usd": 0.155229,
+          "total_usd": 0.199889,
+          "total_usd_ds_peak": 0.399778
+        },
+        {
+          "task_id": "q4_tx_2pc_raft",
+          "task_label": "Q4 Raft 2PC",
+          "r1_passed": 18,
+          "final_passed": 18,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 1,
+          "wall_s": 1360.05,
+          "brief_chars": 4145,
+          "diff_added": 780,
+          "diff_deleted": 277,
+          "failed_r1": [
+            "coordinator_crash_after_commit",
+            "shard_leader_crash_before_quorum",
+            "duplicate_client_tx_id",
+            "minority_cannot_prepare",
+            "cross_shard_read_isolation",
+            "crash_during_recovery_idempotent",
+            "100_concurrent_transactions"
+          ],
+          "failed_final": [
+            "coordinator_crash_after_commit",
+            "shard_leader_crash_before_quorum",
+            "duplicate_client_tx_id",
+            "minority_cannot_prepare",
+            "cross_shard_read_isolation",
+            "crash_during_recovery_idempotent",
+            "100_concurrent_transactions"
+          ],
+          "coord_usd": 0.120052,
+          "worker_usd": 0.116858,
+          "total_usd": 0.23691,
+          "total_usd_ds_peak": 0.473821
+        }
+      ],
+      "rank": 1,
+      "cost_vs_control_x": 1.0,
+      "cost_vs_m4_x": 0.52,
+      "pareto_optimal": true,
+      "flagship_pareto_optimal": false
+    },
+    {
+      "arm_id": "brain6_k31pro",
+      "brain_name": "Kimi K3.1 Pro",
+      "short": "Kimi K3.1 Pro",
+      "display_name": "Kimi K3.1 Pro [MAX]",
+      "effort": "MAX",
+      "tier": "domestic",
+      "tier_zh": "国产旗舰大脑",
+      "color": "#9333EA",
+      "marker": "s",
+      "pricing_note": "官网标准 $2.00/$0.20/$10.00",
+      "r1_total": 87,
+      "final_total": 87,
+      "max_score": 100,
+      "review_lift_total": 0,
+      "net_lift_vs_control": -1,
+      "rework_total": 3,
+      "rework_max": 4,
+      "wall_min": 118.15,
+      "avg_brief_chars": 3174.0,
+      "total_diff_added": 4213,
+      "total_diff_deleted": 721,
+      "tokens": {
+        "coord": {
+          "input": 225682,
+          "cacheRead": 742656,
+          "cacheWrite": 0,
+          "output": 121749,
+          "turns": 39,
+          "tool_calls": 116
+        },
+        "worker": {
+          "input": 869230,
+          "cacheRead": 19880192,
+          "cacheWrite": 0,
+          "output": 662621,
+          "turns": 188,
+          "tool_calls": 253
+        },
+        "coord_total": 1090087,
+        "worker_total": 21412043,
+        "all_total": 22502130,
+        "coord_share_pct": 4.84
+      },
+      "cost": {
+        "coord_usd": 1.8174,
+        "worker_usd": 0.5876,
+        "total_usd": 2.405,
+        "total_rmb": 17.32,
+        "coord_cost_share_pct": 75.57,
+        "total_usd_ds_peak": 2.9926,
+        "total_rmb_ds_peak": 21.55
+      },
+      "tasks": [
+        {
+          "task_id": "q1_ssa_compiler",
+          "task_label": "Q1 SSA 编译器",
+          "r1_passed": 23,
+          "final_passed": 23,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 1,
+          "wall_s": 2149.05,
+          "brief_chars": 3244,
+          "diff_added": 1249,
+          "diff_deleted": 174,
+          "failed_r1": [
+            "sccp_constant_diamond",
+            "sccp_dead_branch_phi_cleanup"
+          ],
+          "failed_final": [
+            "sccp_constant_diamond",
+            "sccp_dead_branch_phi_cleanup"
+          ],
+          "coord_usd": 0.513012,
+          "worker_usd": 0.121884,
+          "total_usd": 0.634896,
+          "total_usd_ds_peak": 0.756779
+        },
+        {
+          "task_id": "q2_bptree_tx",
+          "task_label": "Q2 B+Tree WAL",
+          "r1_passed": 23,
+          "final_passed": 23,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 1,
+          "wall_s": 2209.96,
+          "brief_chars": 3018,
+          "diff_added": 1888,
+          "diff_deleted": 138,
+          "failed_r1": [
+            "tsan_six_thread_workload",
+            "tsan_hot_key_contention"
+          ],
+          "failed_final": [
+            "tsan_six_thread_workload",
+            "tsan_hot_key_contention"
+          ],
+          "coord_usd": 0.531541,
+          "worker_usd": 0.232432,
+          "total_usd": 0.763973,
+          "total_usd_ds_peak": 0.996406
+        },
+        {
+          "task_id": "q3_lf_skiplist",
+          "task_label": "Q3 EBR 并发跳表",
+          "r1_passed": 24,
+          "final_passed": 24,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 0,
+          "wall_s": 1130.84,
+          "brief_chars": 3027,
+          "diff_added": 415,
+          "diff_deleted": 122,
+          "failed_r1": [
+            "oom_scan_rollback"
+          ],
+          "failed_final": [
+            "oom_scan_rollback"
+          ],
+          "coord_usd": 0.278591,
+          "worker_usd": 0.081814,
+          "total_usd": 0.360405,
+          "total_usd_ds_peak": 0.442219
+        },
+        {
+          "task_id": "q4_tx_2pc_raft",
+          "task_label": "Q4 Raft 2PC",
+          "r1_passed": 17,
+          "final_passed": 17,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 1,
+          "wall_s": 1599.07,
+          "brief_chars": 3407,
+          "diff_added": 661,
+          "diff_deleted": 287,
+          "failed_r1": [
+            "coordinator_crash_after_commit",
+            "shard_leader_crash_before_quorum",
+            "duplicate_client_tx_id",
+            "minority_cannot_prepare",
+            "cross_shard_read_isolation",
+            "crash_during_recovery_idempotent",
+            "100_concurrent_transactions",
+            "2000_tick_chaos_conservation"
+          ],
+          "failed_final": [
+            "coordinator_crash_after_commit",
+            "shard_leader_crash_before_quorum",
+            "duplicate_client_tx_id",
+            "minority_cannot_prepare",
+            "cross_shard_read_isolation",
+            "crash_during_recovery_idempotent",
+            "100_concurrent_transactions",
+            "2000_tick_chaos_conservation"
+          ],
+          "coord_usd": 0.494242,
+          "worker_usd": 0.151468,
+          "total_usd": 0.645709,
+          "total_usd_ds_peak": 0.797177
+        }
+      ],
+      "rank": 2,
+      "cost_vs_control_x": 2.46,
+      "cost_vs_m4_x": 1.28,
+      "pareto_optimal": false,
+      "flagship_pareto_optimal": true
+    },
+    {
+      "arm_id": "brain3_neon",
+      "brain_name": "Gemini 4 Neon",
+      "short": "Gemini 4 Neon",
+      "display_name": "Gemini 4 Neon [MAX]",
+      "effort": "MAX",
+      "tier": "overseas",
+      "tier_zh": "海外旗舰大脑",
+      "color": "#2563EB",
+      "marker": "^",
+      "pricing_note": "官网标准 $3.00/$0.15/$15.00",
+      "r1_total": 86,
+      "final_total": 86,
+      "max_score": 100,
+      "review_lift_total": 0,
+      "net_lift_vs_control": -2,
+      "rework_total": 4,
+      "rework_max": 4,
+      "wall_min": 112.66,
+      "avg_brief_chars": 7978.8,
+      "total_diff_added": 4562,
+      "total_diff_deleted": 619,
+      "tokens": {
+        "coord": {
+          "input": 393742,
+          "cacheRead": 526691,
+          "cacheWrite": 0,
+          "output": 319209,
+          "turns": 33,
+          "tool_calls": 90
+        },
+        "worker": {
+          "input": 1090132,
+          "cacheRead": 30852608,
+          "cacheWrite": 0,
+          "output": 857791,
+          "turns": 255,
+          "tool_calls": 333
+        },
+        "coord_total": 1239642,
+        "worker_total": 32800531,
+        "all_total": 34040173,
+        "coord_share_pct": 3.64
+      },
+      "cost": {
+        "coord_usd": 6.0484,
+        "worker_usd": 0.7708,
+        "total_usd": 6.8191,
+        "total_rmb": 49.1,
+        "coord_cost_share_pct": 88.7,
+        "total_usd_ds_peak": 7.5899,
+        "total_rmb_ds_peak": 54.65
+      },
+      "tasks": [
+        {
+          "task_id": "q1_ssa_compiler",
+          "task_label": "Q1 SSA 编译器",
+          "r1_passed": 22,
+          "final_passed": 23,
+          "total_checks": 25,
+          "review_lift": 1,
+          "rework_count": 1,
+          "wall_s": 2212.91,
+          "brief_chars": 9358,
+          "diff_added": 1835,
+          "diff_deleted": 209,
+          "failed_r1": [
+            "sccp_constant_diamond",
+            "sccp_optimistic_loop_invariant",
+            "sccp_dead_branch_phi_cleanup"
+          ],
+          "failed_final": [
+            "sccp_constant_diamond",
+            "sccp_dead_branch_phi_cleanup"
+          ],
+          "coord_usd": 1.497339,
+          "worker_usd": 0.201898,
+          "total_usd": 1.699237,
+          "total_usd_ds_peak": 1.901135
+        },
+        {
+          "task_id": "q2_bptree_tx",
+          "task_label": "Q2 B+Tree WAL",
+          "r1_passed": 22,
+          "final_passed": 22,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 1,
+          "wall_s": 1451.96,
+          "brief_chars": 6690,
+          "diff_added": 1524,
+          "diff_deleted": 108,
+          "failed_r1": [
+            "torn_wal_tail",
+            "tsan_six_thread_workload",
+            "tsan_hot_key_contention"
+          ],
+          "failed_final": [
+            "torn_wal_tail",
+            "tsan_six_thread_workload",
+            "tsan_hot_key_contention"
+          ],
+          "coord_usd": 1.411862,
+          "worker_usd": 0.202456,
+          "total_usd": 1.614318,
+          "total_usd_ds_peak": 1.816774
+        },
+        {
+          "task_id": "q3_lf_skiplist",
+          "task_label": "Q3 EBR 并发跳表",
+          "r1_passed": 22,
+          "final_passed": 22,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 1,
+          "wall_s": 1439.07,
+          "brief_chars": 7257,
+          "diff_added": 782,
+          "diff_deleted": 146,
+          "failed_r1": [
+            "reclaim_with_active_reader",
+            "release_six_thread_scaling",
+            "oom_scan_rollback"
+          ],
+          "failed_final": [
+            "reclaim_with_active_reader",
+            "release_six_thread_scaling",
+            "oom_scan_rollback"
+          ],
+          "coord_usd": 1.716098,
+          "worker_usd": 0.141151,
+          "total_usd": 1.857249,
+          "total_usd_ds_peak": 1.9984
+        },
+        {
+          "task_id": "q4_tx_2pc_raft",
+          "task_label": "Q4 Raft 2PC",
+          "r1_passed": 20,
+          "final_passed": 19,
+          "total_checks": 25,
+          "review_lift": -1,
+          "rework_count": 1,
+          "wall_s": 1655.65,
+          "brief_chars": 8610,
+          "diff_added": 421,
+          "diff_deleted": 156,
+          "failed_r1": [
+            "shard_leader_crash_before_quorum",
+            "duplicate_client_tx_id",
+            "minority_cannot_prepare",
+            "crash_during_recovery_idempotent",
+            "100_concurrent_transactions"
+          ],
+          "failed_final": [
+            "shard_leader_crash_before_quorum",
+            "duplicate_client_tx_id",
+            "minority_cannot_prepare",
+            "crash_during_recovery_idempotent",
+            "100_concurrent_transactions",
+            "2000_tick_chaos_conservation"
+          ],
+          "coord_usd": 1.423066,
+          "worker_usd": 0.225247,
+          "total_usd": 1.648313,
+          "total_usd_ds_peak": 1.87356
+        }
+      ],
+      "rank": 3,
+      "cost_vs_control_x": 6.99,
+      "cost_vs_m4_x": 3.64,
+      "pareto_optimal": false,
+      "flagship_pareto_optimal": false
+    },
+    {
+      "arm_id": "brain4_carbon",
+      "brain_name": "Gemini 4 Carbon",
+      "short": "Gemini 4 Carbon",
+      "display_name": "Gemini 4 Carbon [MAX]",
+      "effort": "MAX",
+      "tier": "overseas",
+      "tier_zh": "海外旗舰大脑",
+      "color": "#0284C7",
+      "marker": "^",
+      "pricing_note": "官网标准 $4.00/$0.20/$20.00",
+      "r1_total": 87,
+      "final_total": 86,
+      "max_score": 100,
+      "review_lift_total": -1,
+      "net_lift_vs_control": -2,
+      "rework_total": 3,
+      "rework_max": 4,
+      "wall_min": 132.16,
+      "avg_brief_chars": 7219.8,
+      "total_diff_added": 4876,
+      "total_diff_deleted": 734,
+      "tokens": {
+        "coord": {
+          "input": 349709,
+          "cacheRead": 621838,
+          "cacheWrite": 0,
+          "output": 341879,
+          "turns": 39,
+          "tool_calls": 95
+        },
+        "worker": {
+          "input": 1018186,
+          "cacheRead": 21786880,
+          "cacheWrite": 0,
+          "output": 822351,
+          "turns": 218,
+          "tool_calls": 282
+        },
+        "coord_total": 1313426,
+        "worker_total": 23627417,
+        "all_total": 24940843,
+        "coord_share_pct": 5.27
+      },
+      "cost": {
+        "coord_usd": 8.3608,
+        "worker_usd": 0.7115,
+        "total_usd": 9.0723,
+        "total_rmb": 65.32,
+        "coord_cost_share_pct": 92.16,
+        "total_usd_ds_peak": 9.7838,
+        "total_rmb_ds_peak": 70.44
+      },
+      "tasks": [
+        {
+          "task_id": "q1_ssa_compiler",
+          "task_label": "Q1 SSA 编译器",
+          "r1_passed": 23,
+          "final_passed": 23,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 1,
+          "wall_s": 2474.62,
+          "brief_chars": 6804,
+          "diff_added": 1956,
+          "diff_deleted": 244,
+          "failed_r1": [
+            "sccp_constant_diamond",
+            "sccp_dead_branch_phi_cleanup"
+          ],
+          "failed_final": [
+            "sccp_constant_diamond",
+            "sccp_dead_branch_phi_cleanup"
+          ],
+          "coord_usd": 1.94245,
+          "worker_usd": 0.229972,
+          "total_usd": 2.172422,
+          "total_usd_ds_peak": 2.402394
+        },
+        {
+          "task_id": "q2_bptree_tx",
+          "task_label": "Q2 B+Tree WAL",
+          "r1_passed": 22,
+          "final_passed": 21,
+          "total_checks": 25,
+          "review_lift": -1,
+          "rework_count": 1,
+          "wall_s": 2162.84,
+          "brief_chars": 8134,
+          "diff_added": 1532,
+          "diff_deleted": 111,
+          "failed_r1": [
+            "torn_wal_tail",
+            "argument_and_corrupt_header_validation",
+            "tsan_six_thread_workload"
+          ],
+          "failed_final": [
+            "torn_wal_tail",
+            "argument_and_corrupt_header_validation",
+            "tsan_six_thread_workload",
+            "tsan_hot_key_contention"
+          ],
+          "coord_usd": 2.264168,
+          "worker_usd": 0.236902,
+          "total_usd": 2.50107,
+          "total_usd_ds_peak": 2.737972
+        },
+        {
+          "task_id": "q3_lf_skiplist",
+          "task_label": "Q3 EBR 并发跳表",
+          "r1_passed": 23,
+          "final_passed": 23,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 0,
+          "wall_s": 1147.34,
+          "brief_chars": 5451,
+          "diff_added": 698,
+          "diff_deleted": 139,
+          "failed_r1": [
+            "release_six_thread_scaling",
+            "oom_scan_rollback"
+          ],
+          "failed_final": [
+            "release_six_thread_scaling",
+            "oom_scan_rollback"
+          ],
+          "coord_usd": 1.577636,
+          "worker_usd": 0.070192,
+          "total_usd": 1.647828,
+          "total_usd_ds_peak": 1.71802
+        },
+        {
+          "task_id": "q4_tx_2pc_raft",
+          "task_label": "Q4 Raft 2PC",
+          "r1_passed": 19,
+          "final_passed": 19,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 1,
+          "wall_s": 2144.93,
+          "brief_chars": 8490,
+          "diff_added": 690,
+          "diff_deleted": 240,
+          "failed_r1": [
+            "shard_leader_crash_before_quorum",
+            "cross_shard_deadlock_resolution",
+            "duplicate_client_tx_id",
+            "minority_cannot_prepare",
+            "crash_during_recovery_idempotent",
+            "100_concurrent_transactions"
+          ],
+          "failed_final": [
+            "shard_leader_crash_before_quorum",
+            "cross_shard_deadlock_resolution",
+            "duplicate_client_tx_id",
+            "minority_cannot_prepare",
+            "crash_during_recovery_idempotent",
+            "100_concurrent_transactions"
+          ],
+          "coord_usd": 2.576529,
+          "worker_usd": 0.174434,
+          "total_usd": 2.750963,
+          "total_usd_ds_peak": 2.925396
+        }
+      ],
+      "rank": 4,
+      "cost_vs_control_x": 9.3,
+      "cost_vs_m4_x": 4.84,
+      "pareto_optimal": false,
+      "flagship_pareto_optimal": false
+    },
+    {
+      "arm_id": "brain8_qwen4max",
+      "brain_name": "Qwen4-Max",
+      "short": "Qwen4-Max",
+      "display_name": "Qwen4-Max [MAX]",
+      "effort": "MAX",
+      "tier": "domestic",
+      "tier_zh": "国产旗舰大脑",
+      "color": "#EA580C",
+      "marker": "s",
+      "pricing_note": "官网标准 $1.50/$0.15/$4.50",
+      "r1_total": 84,
+      "final_total": 84,
+      "max_score": 100,
+      "review_lift_total": 0,
+      "net_lift_vs_control": -4,
+      "rework_total": 2,
+      "rework_max": 4,
+      "wall_min": 89.89,
+      "avg_brief_chars": 4396.0,
+      "total_diff_added": 4100,
+      "total_diff_deleted": 571,
+      "tokens": {
+        "coord": {
+          "input": 221734,
+          "cacheRead": 575656,
+          "cacheWrite": 0,
+          "output": 140363,
+          "turns": 46,
+          "tool_calls": 82
+        },
+        "worker": {
+          "input": 837001,
+          "cacheRead": 15426304,
+          "cacheWrite": 0,
+          "output": 651145,
+          "turns": 181,
+          "tool_calls": 224
+        },
+        "coord_total": 937753,
+        "worker_total": 16914450,
+        "all_total": 17852203,
+        "coord_share_pct": 5.25
+      },
+      "cost": {
+        "coord_usd": 1.0506,
+        "worker_usd": 0.5625,
+        "total_usd": 1.6131,
+        "total_rmb": 11.61,
+        "coord_cost_share_pct": 65.13,
+        "total_usd_ds_peak": 2.1756,
+        "total_rmb_ds_peak": 15.66
+      },
+      "tasks": [
+        {
+          "task_id": "q1_ssa_compiler",
+          "task_label": "Q1 SSA 编译器",
+          "r1_passed": 23,
+          "final_passed": 23,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 1,
+          "wall_s": 2071.76,
+          "brief_chars": 2963,
+          "diff_added": 1548,
+          "diff_deleted": 173,
+          "failed_r1": [
+            "minimal_ssa_nested_loops",
+            "sccp_constant_diamond"
+          ],
+          "failed_final": [
+            "minimal_ssa_nested_loops",
+            "sccp_constant_diamond"
+          ],
+          "coord_usd": 0.282817,
+          "worker_usd": 0.193246,
+          "total_usd": 0.476064,
+          "total_usd_ds_peak": 0.66931
+        },
+        {
+          "task_id": "q2_bptree_tx",
+          "task_label": "Q2 B+Tree WAL",
+          "r1_passed": 22,
+          "final_passed": 22,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 1,
+          "wall_s": 1186.4,
+          "brief_chars": 6844,
+          "diff_added": 1564,
+          "diff_deleted": 115,
+          "failed_r1": [
+            "torn_wal_tail",
+            "tsan_six_thread_workload",
+            "tsan_hot_key_contention"
+          ],
+          "failed_final": [
+            "torn_wal_tail",
+            "tsan_six_thread_workload",
+            "tsan_hot_key_contention"
+          ],
+          "coord_usd": 0.24625,
+          "worker_usd": 0.15476,
+          "total_usd": 0.40101,
+          "total_usd_ds_peak": 0.55577
+        },
+        {
+          "task_id": "q3_lf_skiplist",
+          "task_label": "Q3 EBR 并发跳表",
+          "r1_passed": 23,
+          "final_passed": 23,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 0,
+          "wall_s": 920.01,
+          "brief_chars": 3606,
+          "diff_added": 667,
+          "diff_deleted": 132,
+          "failed_r1": [
+            "reclaim_with_active_reader",
+            "release_six_thread_scaling"
+          ],
+          "failed_final": [
+            "reclaim_with_active_reader",
+            "release_six_thread_scaling"
+          ],
+          "coord_usd": 0.186618,
+          "worker_usd": 0.079255,
+          "total_usd": 0.265873,
+          "total_usd_ds_peak": 0.345128
+        },
+        {
+          "task_id": "q4_tx_2pc_raft",
+          "task_label": "Q4 Raft 2PC",
+          "r1_passed": 16,
+          "final_passed": 16,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 0,
+          "wall_s": 1215.04,
+          "brief_chars": 4171,
+          "diff_added": 321,
+          "diff_deleted": 151,
+          "failed_r1": [
+            "coordinator_crash_after_commit",
+            "shard_leader_crash_before_quorum",
+            "duplicate_client_tx_id",
+            "minority_cannot_prepare",
+            "cross_shard_read_isolation",
+            "crash_during_recovery_idempotent",
+            "timeout_abort_releases_locks",
+            "100_concurrent_transactions",
+            "2000_tick_chaos_conservation"
+          ],
+          "failed_final": [
+            "coordinator_crash_after_commit",
+            "shard_leader_crash_before_quorum",
+            "duplicate_client_tx_id",
+            "minority_cannot_prepare",
+            "cross_shard_read_isolation",
+            "crash_during_recovery_idempotent",
+            "timeout_abort_releases_locks",
+            "100_concurrent_transactions",
+            "2000_tick_chaos_conservation"
+          ],
+          "coord_usd": 0.334898,
+          "worker_usd": 0.135254,
+          "total_usd": 0.470152,
+          "total_usd_ds_peak": 0.605406
+        }
+      ],
+      "rank": 5,
+      "cost_vs_control_x": 1.65,
+      "cost_vs_m4_x": 0.86,
+      "pareto_optimal": false,
+      "flagship_pareto_optimal": true
+    },
+    {
+      "arm_id": "brain2_astra",
+      "brain_name": "GPT-6.3 Astra",
+      "short": "GPT-6.3 Astra",
+      "display_name": "GPT-6.3 Astra [MAX]",
+      "effort": "MAX",
+      "tier": "overseas",
+      "tier_zh": "海外旗舰大脑",
+      "color": "#111827",
+      "marker": "^",
+      "pricing_note": "官网标准 $8.00/$0.40/$40.00",
+      "r1_total": 85,
+      "final_total": 83,
+      "max_score": 100,
+      "review_lift_total": -2,
+      "net_lift_vs_control": -5,
+      "rework_total": 4,
+      "rework_max": 4,
+      "wall_min": 93.01,
+      "avg_brief_chars": 3168.2,
+      "total_diff_added": 5384,
+      "total_diff_deleted": 838,
+      "tokens": {
+        "coord": {
+          "input": 213837,
+          "cacheRead": 468913,
+          "cacheWrite": 0,
+          "output": 47399,
+          "turns": 32,
+          "tool_calls": 119
+        },
+        "worker": {
+          "input": 1247159,
+          "cacheRead": 34944512,
+          "cacheWrite": 0,
+          "output": 970056,
+          "turns": 313,
+          "tool_calls": 392
+        },
+        "coord_total": 730149,
+        "worker_total": 37161727,
+        "all_total": 37891876,
+        "coord_share_pct": 1.93
+      },
+      "cost": {
+        "coord_usd": 3.7942,
+        "worker_usd": 0.8739,
+        "total_usd": 4.6682,
+        "total_rmb": 33.61,
+        "coord_cost_share_pct": 81.28,
+        "total_usd_ds_peak": 5.5421,
+        "total_rmb_ds_peak": 39.9
+      },
+      "tasks": [
+        {
+          "task_id": "q1_ssa_compiler",
+          "task_label": "Q1 SSA 编译器",
+          "r1_passed": 23,
+          "final_passed": 23,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 1,
+          "wall_s": 1429.58,
+          "brief_chars": 3230,
+          "diff_added": 1642,
+          "diff_deleted": 233,
+          "failed_r1": [
+            "sccp_constant_diamond",
+            "sccp_dead_branch_phi_cleanup"
+          ],
+          "failed_final": [
+            "sccp_constant_diamond",
+            "sccp_dead_branch_phi_cleanup"
+          ],
+          "coord_usd": 1.075675,
+          "worker_usd": 0.217877,
+          "total_usd": 1.293553,
+          "total_usd_ds_peak": 1.51143
+        },
+        {
+          "task_id": "q2_bptree_tx",
+          "task_label": "Q2 B+Tree WAL",
+          "r1_passed": 23,
+          "final_passed": 22,
+          "total_checks": 25,
+          "review_lift": -1,
+          "rework_count": 1,
+          "wall_s": 1586.05,
+          "brief_chars": 3038,
+          "diff_added": 1790,
+          "diff_deleted": 116,
+          "failed_r1": [
+            "torn_wal_tail",
+            "tsan_six_thread_workload"
+          ],
+          "failed_final": [
+            "torn_wal_tail",
+            "tsan_six_thread_workload",
+            "tsan_hot_key_contention"
+          ],
+          "coord_usd": 0.937185,
+          "worker_usd": 0.279481,
+          "total_usd": 1.216665,
+          "total_usd_ds_peak": 1.496146
+        },
+        {
+          "task_id": "q3_lf_skiplist",
+          "task_label": "Q3 EBR 并发跳表",
+          "r1_passed": 23,
+          "final_passed": 22,
+          "total_checks": 25,
+          "review_lift": -1,
+          "rework_count": 1,
+          "wall_s": 1148.26,
+          "brief_chars": 2846,
+          "diff_added": 753,
+          "diff_deleted": 126,
+          "failed_r1": [
+            "reclaim_with_active_reader",
+            "release_six_thread_scaling"
+          ],
+          "failed_final": [
+            "reclaim_with_active_reader",
+            "release_six_thread_scaling",
+            "reentrant_scan_with_writers"
+          ],
+          "coord_usd": 0.566278,
+          "worker_usd": 0.167268,
+          "total_usd": 0.733547,
+          "total_usd_ds_peak": 0.900815
+        },
+        {
+          "task_id": "q4_tx_2pc_raft",
+          "task_label": "Q4 Raft 2PC",
+          "r1_passed": 16,
+          "final_passed": 16,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 1,
+          "wall_s": 1416.71,
+          "brief_chars": 3559,
+          "diff_added": 1199,
+          "diff_deleted": 363,
+          "failed_r1": [
+            "coordinator_crash_after_commit",
+            "shard_leader_crash_before_quorum",
+            "cross_shard_deadlock_resolution",
+            "duplicate_client_tx_id",
+            "minority_cannot_prepare",
+            "cross_shard_read_isolation",
+            "crash_during_recovery_idempotent",
+            "100_concurrent_transactions",
+            "2000_tick_chaos_conservation"
+          ],
+          "failed_final": [
+            "coordinator_crash_after_commit",
+            "shard_leader_crash_before_quorum",
+            "cross_shard_deadlock_resolution",
+            "duplicate_client_tx_id",
+            "minority_cannot_prepare",
+            "cross_shard_read_isolation",
+            "crash_during_recovery_idempotent",
+            "100_concurrent_transactions",
+            "2000_tick_chaos_conservation"
+          ],
+          "coord_usd": 1.215083,
+          "worker_usd": 0.209315,
+          "total_usd": 1.424398,
+          "total_usd_ds_peak": 1.633712
+        }
+      ],
+      "rank": 6,
+      "cost_vs_control_x": 4.78,
+      "cost_vs_m4_x": 2.49,
+      "pareto_optimal": false,
+      "flagship_pareto_optimal": false
+    },
+    {
+      "arm_id": "brain7_glm54",
+      "brain_name": "GLM-5.4",
+      "short": "GLM-5.4",
+      "display_name": "GLM-5.4 [MAX]",
+      "effort": "MAX",
+      "tier": "domestic",
+      "tier_zh": "国产旗舰大脑",
+      "color": "#0D9488",
+      "marker": "s",
+      "pricing_note": "官网标准 $1.40/$0.26/$4.40",
+      "r1_total": 83,
+      "final_total": 82,
+      "max_score": 100,
+      "review_lift_total": -1,
+      "net_lift_vs_control": -6,
+      "rework_total": 1,
+      "rework_max": 4,
+      "wall_min": 128.16,
+      "avg_brief_chars": 6733.2,
+      "total_diff_added": 3530,
+      "total_diff_deleted": 607,
+      "tokens": {
+        "coord": {
+          "input": 239002,
+          "cacheRead": 580992,
+          "cacheWrite": 0,
+          "output": 342308,
+          "turns": 48,
+          "tool_calls": 94
+        },
+        "worker": {
+          "input": 879229,
+          "cacheRead": 25255424,
+          "cacheWrite": 0,
+          "output": 688175,
+          "turns": 210,
+          "tool_calls": 269
+        },
+        "coord_total": 1162302,
+        "worker_total": 26822828,
+        "all_total": 27985130,
+        "coord_share_pct": 4.15
+      },
+      "cost": {
+        "coord_usd": 1.9918,
+        "worker_usd": 0.6206,
+        "total_usd": 2.6124,
+        "total_rmb": 18.81,
+        "coord_cost_share_pct": 76.25,
+        "total_usd_ds_peak": 3.2329,
+        "total_rmb_ds_peak": 23.28
+      },
+      "tasks": [
+        {
+          "task_id": "q1_ssa_compiler",
+          "task_label": "Q1 SSA 编译器",
+          "r1_passed": 23,
+          "final_passed": 23,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 0,
+          "wall_s": 2079.83,
+          "brief_chars": 5871,
+          "diff_added": 1458,
+          "diff_deleted": 230,
+          "failed_r1": [
+            "sccp_constant_diamond",
+            "sccp_dead_branch_phi_cleanup"
+          ],
+          "failed_final": [
+            "sccp_constant_diamond",
+            "sccp_dead_branch_phi_cleanup"
+          ],
+          "coord_usd": 0.58167,
+          "worker_usd": 0.115182,
+          "total_usd": 0.696852,
+          "total_usd_ds_peak": 0.812034
+        },
+        {
+          "task_id": "q2_bptree_tx",
+          "task_label": "Q2 B+Tree WAL",
+          "r1_passed": 22,
+          "final_passed": 21,
+          "total_checks": 25,
+          "review_lift": -1,
+          "rework_count": 1,
+          "wall_s": 1882.05,
+          "brief_chars": 6605,
+          "diff_added": 1202,
+          "diff_deleted": 122,
+          "failed_r1": [
+            "torn_wal_tail",
+            "tsan_six_thread_workload",
+            "tsan_hot_key_contention"
+          ],
+          "failed_final": [
+            "torn_wal_tail",
+            "argument_and_corrupt_header_validation",
+            "tsan_six_thread_workload",
+            "tsan_hot_key_contention"
+          ],
+          "coord_usd": 0.519626,
+          "worker_usd": 0.206207,
+          "total_usd": 0.725833,
+          "total_usd_ds_peak": 0.932041
+        },
+        {
+          "task_id": "q3_lf_skiplist",
+          "task_label": "Q3 EBR 并发跳表",
+          "r1_passed": 23,
+          "final_passed": 23,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 0,
+          "wall_s": 1837.93,
+          "brief_chars": 6385,
+          "diff_added": 624,
+          "diff_deleted": 127,
+          "failed_r1": [
+            "release_six_thread_scaling",
+            "oom_scan_rollback"
+          ],
+          "failed_final": [
+            "release_six_thread_scaling",
+            "oom_scan_rollback"
+          ],
+          "coord_usd": 0.44613,
+          "worker_usd": 0.100399,
+          "total_usd": 0.546529,
+          "total_usd_ds_peak": 0.646927
+        },
+        {
+          "task_id": "q4_tx_2pc_raft",
+          "task_label": "Q4 Raft 2PC",
+          "r1_passed": 15,
+          "final_passed": 15,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 0,
+          "wall_s": 1889.93,
+          "brief_chars": 8072,
+          "diff_added": 246,
+          "diff_deleted": 128,
+          "failed_r1": [
+            "coordinator_crash_after_commit",
+            "shard_leader_crash_before_quorum",
+            "duplicate_client_tx_id",
+            "minority_cannot_prepare",
+            "short_append_does_not_truncate",
+            "cross_shard_read_isolation",
+            "crash_during_recovery_idempotent",
+            "timeout_abort_releases_locks",
+            "100_concurrent_transactions",
+            "2000_tick_chaos_conservation"
+          ],
+          "failed_final": [
+            "coordinator_crash_after_commit",
+            "shard_leader_crash_before_quorum",
+            "duplicate_client_tx_id",
+            "minority_cannot_prepare",
+            "short_append_does_not_truncate",
+            "cross_shard_read_isolation",
+            "crash_during_recovery_idempotent",
+            "timeout_abort_releases_locks",
+            "100_concurrent_transactions",
+            "2000_tick_chaos_conservation"
+          ],
+          "coord_usd": 0.44439,
+          "worker_usd": 0.198768,
+          "total_usd": 0.643158,
+          "total_usd_ds_peak": 0.841925
+        }
+      ],
+      "rank": 7,
+      "cost_vs_control_x": 2.68,
+      "cost_vs_m4_x": 1.39,
+      "pareto_optimal": false,
+      "flagship_pareto_optimal": false
+    },
+    {
+      "arm_id": "brain1_m4",
+      "brain_name": "MiniMax M4",
+      "short": "MiniMax M4 (锚点)",
+      "display_name": "MiniMax M4 [MAX]",
+      "effort": "MAX",
+      "tier": "domestic",
+      "tier_zh": "现实线锚点",
+      "color": "#16A34A",
+      "marker": "o",
+      "pricing_note": "官网标准 $0.80/$0.05/$3.10",
+      "r1_total": 79,
+      "final_total": 80,
+      "max_score": 100,
+      "review_lift_total": 1,
+      "net_lift_vs_control": -8,
+      "rework_total": 3,
+      "rework_max": 4,
+      "wall_min": 113.52,
+      "avg_brief_chars": 5791.5,
+      "total_diff_added": 4060,
+      "total_diff_deleted": 714,
+      "tokens": {
+        "coord": {
+          "input": 347309,
+          "cacheRead": 1658956,
+          "cacheWrite": 0,
+          "output": 277687,
+          "turns": 65,
+          "tool_calls": 113
+        },
+        "worker": {
+          "input": 932813,
+          "cacheRead": 26390528,
+          "cacheWrite": 0,
+          "output": 724789,
+          "turns": 248,
+          "tool_calls": 325
+        },
+        "coord_total": 2283952,
+        "worker_total": 28048130,
+        "all_total": 30332082,
+        "coord_share_pct": 7.53
+      },
+      "cost": {
+        "coord_usd": 1.2216,
+        "worker_usd": 0.654,
+        "total_usd": 1.8756,
+        "total_rmb": 13.5,
+        "coord_cost_share_pct": 65.13,
+        "total_usd_ds_peak": 2.5296,
+        "total_rmb_ds_peak": 18.21
+      },
+      "tasks": [
+        {
+          "task_id": "q1_ssa_compiler",
+          "task_label": "Q1 SSA 编译器",
+          "r1_passed": 20,
+          "final_passed": 20,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 0,
+          "wall_s": 1793.14,
+          "brief_chars": 5744,
+          "diff_added": 1487,
+          "diff_deleted": 219,
+          "failed_r1": [
+            "sccp_constant_diamond",
+            "sccp_dead_branch_phi_cleanup",
+            "ssa_destruction_swap",
+            "ssa_destruction_lost_copy_critical_edge",
+            "ssa_destruction_three_cycle"
+          ],
+          "failed_final": [
+            "sccp_constant_diamond",
+            "sccp_dead_branch_phi_cleanup",
+            "ssa_destruction_swap",
+            "ssa_destruction_lost_copy_critical_edge",
+            "ssa_destruction_three_cycle"
+          ],
+          "coord_usd": 0.374502,
+          "worker_usd": 0.159503,
+          "total_usd": 0.534004,
+          "total_usd_ds_peak": 0.693507
+        },
+        {
+          "task_id": "q2_bptree_tx",
+          "task_label": "Q2 B+Tree WAL",
+          "r1_passed": 20,
+          "final_passed": 21,
+          "total_checks": 25,
+          "review_lift": 1,
+          "rework_count": 1,
+          "wall_s": 1621.4,
+          "brief_chars": 4316,
+          "diff_added": 1179,
+          "diff_deleted": 88,
+          "failed_r1": [
+            "torn_wal_tail",
+            "mid_wal_crc_corruption",
+            "argument_and_corrupt_header_validation",
+            "tsan_six_thread_workload",
+            "tsan_hot_key_contention"
+          ],
+          "failed_final": [
+            "torn_wal_tail",
+            "mid_wal_crc_corruption",
+            "argument_and_corrupt_header_validation",
+            "tsan_six_thread_workload"
+          ],
+          "coord_usd": 0.288057,
+          "worker_usd": 0.226007,
+          "total_usd": 0.514065,
+          "total_usd_ds_peak": 0.740072
+        },
+        {
+          "task_id": "q3_lf_skiplist",
+          "task_label": "Q3 EBR 并发跳表",
+          "r1_passed": 24,
+          "final_passed": 24,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 1,
+          "wall_s": 1413.75,
+          "brief_chars": 5069,
+          "diff_added": 547,
+          "diff_deleted": 117,
+          "failed_r1": [
+            "oom_scan_rollback"
+          ],
+          "failed_final": [
+            "oom_scan_rollback"
+          ],
+          "coord_usd": 0.306681,
+          "worker_usd": 0.094527,
+          "total_usd": 0.401209,
+          "total_usd_ds_peak": 0.495736
+        },
+        {
+          "task_id": "q4_tx_2pc_raft",
+          "task_label": "Q4 Raft 2PC",
+          "r1_passed": 15,
+          "final_passed": 15,
+          "total_checks": 25,
+          "review_lift": 0,
+          "rework_count": 1,
+          "wall_s": 1982.64,
+          "brief_chars": 8037,
+          "diff_added": 847,
+          "diff_deleted": 290,
+          "failed_r1": [
+            "coordinator_crash_after_commit",
+            "shard_leader_crash_before_quorum",
+            "cross_shard_deadlock_resolution",
+            "duplicate_client_tx_id",
+            "minority_cannot_prepare",
+            "cross_shard_read_isolation",
+            "crash_during_recovery_idempotent",
+            "timeout_abort_releases_locks",
+            "100_concurrent_transactions",
+            "2000_tick_chaos_conservation"
+          ],
+          "failed_final": [
+            "coordinator_crash_after_commit",
+            "shard_leader_crash_before_quorum",
+            "cross_shard_deadlock_resolution",
+            "duplicate_client_tx_id",
+            "minority_cannot_prepare",
+            "cross_shard_read_isolation",
+            "crash_during_recovery_idempotent",
+            "timeout_abort_releases_locks",
+            "100_concurrent_transactions",
+            "2000_tick_chaos_conservation"
+          ],
+          "coord_usd": 0.252384,
+          "worker_usd": 0.173929,
+          "total_usd": 0.426314,
+          "total_usd_ds_peak": 0.600243
+        }
+      ],
+      "rank": 8,
+      "cost_vs_control_x": 1.92,
+      "cost_vs_m4_x": 1.0,
+      "pareto_optimal": false,
+      "flagship_pareto_optimal": false
+    }
+  ],
+  "totals_across_8_arms": {
+    "valid_runs": "32/32",
+    "total_tokens": 220441593,
+    "total_tokens_m": 220.44,
+    "total_usd_offpeak": 30.04,
+    "total_rmb_offpeak": 216.3
+  }
+}

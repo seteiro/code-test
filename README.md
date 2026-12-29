@@ -15,12 +15,14 @@ Part of the same open benchmark family as [animation-test](https://github.com/se
 | Category | Project | Description |
 | :--- | :--- | :--- |
 | `multi-agent/` | [01-bunny-ifline-v3](./multi-agent/01-bunny-ifline-v3/) | **Space Bunny V3 "If-Line" Benchmark**: Fixed `MiniMax M4 [MAX]` coordinator × 6 executors (`DS-V4.1-Flash`, `Step-3.7-Flash`, `Hy4.1-Flash`, `M3.1-Flash`, `K3.2-Flash`, `M4`) across 4 anonymized systems tasks × 25 hidden checks = 100 pts (baseline `24/100`, reference `100/100`). |
+| `multi-agent/` | [02-bunny-brains-v4-postmortem](./multi-agent/02-bunny-brains-v4-postmortem/) | **Space Bunny V4 Postmortem (Benchmark Miscalibration)**: Engineering teardown of swapping 8 `[MAX]` flagship brains above a fixed `DS-V4.1-Flash [MAX]` executor (32/32 runs, `220.44M` tokens, `$30.04 / ¥216.30`), documenting 4 root-cause confounds (`TASK.md` leak, narrow floor/ceiling window, blind review without rollback, `N=1` noise × log-cost distortion) with full sanitized data & charts. |
 
 > Future coding & multi-agent benchmarks will continue to be archived under top-level categories.
 
 ### Acknowledgements
 
 - Huge thanks to the **MiniMax team** and **Shijie (`@Shijie_MiniMax`)** for openly sharing the engineering thinking behind **MiniMax Code / Bunny (Asymmetric Model Coordination)**, which directly inspired this "If-Line" benchmark.
+- Huge thanks to **`@JinhuiYuan`** and **`@KissKeQing`** for sparking the V4 brain-swap experiment idea, and to **`@qoder_ai_ide`** for sponsoring generous open-source contributor tokens used across our multi-model runs.
 
 ---
 
@@ -35,7 +37,9 @@ Part of the same open benchmark family as [animation-test](https://github.com/se
 | 分类 | 项目 | 说明 |
 | :--- | :--- | :--- |
 | `multi-agent/` | [01-bunny-ifline-v3](./multi-agent/01-bunny-ifline-v3/) | **Space Bunny V3「If 线」6 组硬核实测**：固定 `MiniMax M4 [MAX]` 当编排大脑，替换 6 组不同执行器（含全旗舰 `M4+M4` 基准与 5 组 Flash 小脑），实测 4 道脱敏系统工程题 × 25 项隐藏对抗检查 = 100 分（初始基线 `24/100`，参考解 `100/100`）。 |
+| `multi-agent/` | [02-bunny-brains-v4-postmortem](./multi-agent/02-bunny-brains-v4-postmortem/) | **Space Bunny V4 失准复盘（工程 Postmortem）**：固定 `DS-V4.1-Flash [MAX]` 执行器、替换 8 组 `[MAX]` 大脑（32/32 有效完赛、`220.44M` Token、`$30.04 / ¥216.30`）后出现的反直觉失准全解剖，完整公开 4 大根因分析、脱敏数据与高清复现图表。 |
 
 ### 致谢
 
 - 真心感谢 **MiniMax 团队** 与 **谢老师（`@Shijie_MiniMax`）** 公开分享 **MiniMax Code / Bunny（非对称模型协同）** 的底层工程思考，直接激发了本次「If 线」对照实验。
+- 感谢 **`@JinhuiYuan`** 与 **`@KissKeQing`** 提出的 V4 更换旗舰大脑创意，以及 **`@qoder_ai_ide`** 面向开源贡献者赞助的大力 Token 额度。
