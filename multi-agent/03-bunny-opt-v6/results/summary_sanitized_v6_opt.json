@@ -1,0 +1,3429 @@
+{
+  "benchmark": "Space Bunny V6 — 无封顶算法与系统优化效率基准 (Uncapped Optimization Efficiency Benchmark)",
+  "date": "2026-12-30",
+  "hardware": "Apple M5 (10-core arm64: 4P + 6E), Apple clang 21.0.0 (-O3 -std=c11 -pthread -lm), Python 3.12.16 (stdlib only)",
+  "fixed_executor": "DeepSeek-V4.1-Flash [--thinking off] (verified 0 reasoning chars across all 36 runs)",
+  "effort_policy": "7 组编排层大脑实测最高推理档位 [MAX]，GLM-5.4 因 [MAX] 触发渠道 16K 思考截断改测 [high] 并如实标注；固定执行器全程锁死 [off]（36/36 实测 0 思考链）",
+  "scoring_policy": "0/1 隐藏对抗正确性生死门禁 + 100% 空载 Apple M5 统一顺序复测相对加速比；总分采用国际标准 AlgoTune / SPEC CPU 几何平均加速比（未过正确性门禁按基线 1.0× 计底，另附严格 4/4 全过口径）",
+  "fx_rate_usd_to_rmb": 7.2,
+  "calibration": {
+    "baselines": {
+      "o1_py_spatial_join": {
+        "speedup": 1.001,
+        "baseline_ms": 1682.0,
+        "candidate_ms": 1679.8,
+        "correct": true
+      },
+      "o2_py_log_analytics": {
+        "speedup": 1.002,
+        "baseline_ms": 2423.3,
+        "candidate_ms": 2421.4,
+        "correct": true
+      },
+      "o3_c11_nbody_grid": {
+        "speedup": 1.0,
+        "baseline_ms": 1899.0,
+        "candidate_ms": 1898.3,
+        "correct": true
+      },
+      "o4_c11_graph_analytics": {
+        "speedup": 1.005,
+        "baseline_ms": 2172.2,
+        "candidate_ms": 2167.7,
+        "correct": true
+      }
+    },
+    "references": {
+      "o1_py_spatial_join": {
+        "speedup": 56.458,
+        "baseline_ms": 1739.1,
+        "candidate_ms": 32.7,
+        "correct": true,
+        "cases": [
+          {
+            "name": "uniform",
+            "correct": true,
+            "baseline_ms": 602.337,
+            "candidate_ms": 7.735,
+            "speedup": 77.8704
+          },
+          {
+            "name": "skewed_hotspot",
+            "correct": true,
+            "baseline_ms": 610.584,
+            "candidate_ms": 16.568,
+            "speedup": 36.8526
+          },
+          {
+            "name": "large_radius_mix",
+            "correct": true,
+            "baseline_ms": 526.176,
+            "candidate_ms": 8.391,
+            "speedup": 62.7081
+          }
+        ]
+      },
+      "o2_py_log_analytics": {
+        "speedup": 28.097,
+        "baseline_ms": 2556.8,
+        "candidate_ms": 95.7,
+        "correct": true,
+        "cases": [
+          {
+            "name": "edge_empty_and_comments",
+            "correct": true,
+            "baseline_ms": 0.0,
+            "candidate_ms": 0.0,
+            "speedup": 1.0
+          },
+          {
+            "name": "edge_jitter_and_boundaries",
+            "correct": true,
+            "baseline_ms": 0.0,
+            "candidate_ms": 0.0,
+            "speedup": 1.0
+          },
+          {
+            "name": "high_query_density",
+            "correct": true,
+            "baseline_ms": 850.006,
+            "candidate_ms": 31.665,
+            "speedup": 26.844
+          },
+          {
+            "name": "error_burst_heavy",
+            "correct": true,
+            "baseline_ms": 993.402,
+            "candidate_ms": 44.964,
+            "speedup": 22.0934
+          },
+          {
+            "name": "filtered_needle",
+            "correct": true,
+            "baseline_ms": 713.35,
+            "candidate_ms": 19.073,
+            "speedup": 37.4006
+          }
+        ]
+      },
+      "o3_c11_nbody_grid": {
+        "speedup": 387.493,
+        "baseline_ms": 1899.2,
+        "candidate_ms": 5.2,
+        "correct": true,
+        "cases": [
+          {
+            "name": "edge_small_n",
+            "type": "edge",
+            "passed": true,
+            "detail": "ok"
+          },
+          {
+            "name": "edge_periodic_seams",
+            "type": "edge",
+            "passed": true,
+            "detail": "ok"
+          },
+          {
+            "name": "uniform_fluid",
+            "type": "timed",
+            "passed": true,
+            "baseline_ms": 723.246,
+            "candidate_ms": 1.161,
+            "speedup": 622.951,
+            "max_abs_err": 2.037e-10,
+            "max_rel_err": 1.134e-13,
+            "detail": "ok"
+          },
+          {
+            "name": "clustered_nebula",
+            "type": "timed",
+            "passed": true,
+            "baseline_ms": 662.415,
+            "candidate_ms": 2.596,
+            "speedup": 255.168,
+            "max_abs_err": 6.985e-08,
+            "max_rel_err": 1.574e-12,
+            "detail": "ok"
+          },
+          {
+            "name": "dense_shell",
+            "type": "timed",
+            "passed": true,
+            "baseline_ms": 513.535,
+            "candidate_ms": 1.403,
+            "speedup": 366.026,
+            "max_abs_err": 1.304e-08,
+            "max_rel_err": 1.624e-12,
+            "detail": "ok"
+          }
+        ]
+      },
+      "o4_c11_graph_analytics": {
+        "speedup": 137.17,
+        "baseline_ms": 2175.9,
+        "candidate_ms": 15.7,
+        "correct": true,
+        "cases": [
+          {
+            "name": "edge_tricky_small",
+            "correct": true,
+            "baseline_ms": 0.006,
+            "candidate_ms": 0.015,
+            "speedup": 1.0
+          },
+          {
+            "name": "edge_degenerate_and_cliques",
+            "correct": true,
+            "baseline_ms": 0.091,
+            "candidate_ms": 0.186,
+            "speedup": 1.0
+          },
+          {
+            "name": "road_like_sparse",
+            "correct": true,
+            "baseline_ms": 952.258,
+            "candidate_ms": 3.334,
+            "speedup": 285.62
+          },
+          {
+            "name": "powerlaw_social",
+            "correct": true,
+            "baseline_ms": 268.83,
+            "candidate_ms": 3.052,
+            "speedup": 88.083
+          },
+          {
+            "name": "clustered_communities",
+            "correct": true,
+            "baseline_ms": 954.783,
+            "candidate_ms": 9.307,
+            "speedup": 102.588
+          }
+        ]
+      }
+    },
+    "reference_geomean": 95.82
+  },
+  "totals_across_9_arms": {
+    "arms": 9,
+    "runs": 36,
+    "total_tokens": 740760847,
+    "total_tokens_m": 740.76,
+    "total_usd_offpeak": 43.99,
+    "total_rmb_offpeak": 316.76
+  },
+  "arms": [
+    {
+      "arm_id": "arm2_astra",
+      "display_name": "GPT-6.3 Astra [MAX]",
+      "short": "GPT-6.3 Astra",
+      "tier": "overseas",
+      "tier_zh": "海外旗舰",
+      "color": "#111827",
+      "marker": "P",
+      "pricing_note": "官网标准 $8.00/$0.40/$40.00",
+      "pass_count": 4,
+      "total_tasks": 4,
+      "geomean_algotune": 114.21,
+      "geomean_strict": 114.21,
+      "geomean_python": 51.19,
+      "geomean_c11": 254.78,
+      "rework_total": 6,
+      "revert_total": 2,
+      "wall_min": 156.5,
+      "tokens": {
+        "coord": {
+          "input": 121131,
+          "cacheRead": 151120,
+          "cacheWrite": 0,
+          "output": 153213,
+          "turns": 36,
+          "tool_calls": 52,
+          "thinking_chars": 18350
+        },
+        "worker": {
+          "input": 1000395,
+          "cacheRead": 76409344,
+          "cacheWrite": 0,
+          "output": 576512,
+          "turns": 961,
+          "tool_calls": 1004,
+          "thinking_chars": 0
+        },
+        "coord_total": 425464,
+        "worker_total": 77986251,
+        "all_total": 78411715,
+        "coord_thinking_chars": 18350,
+        "worker_thinking_chars": 0
+      },
+      "cost": {
+        "coord_usd": 7.158,
+        "worker_usd": 0.7252,
+        "total_usd": 7.8832,
+        "total_rmb": 56.76,
+        "total_usd_ds_peak": 8.6084,
+        "total_rmb_ds_peak": 61.98,
+        "coord_cost_share_pct": 90.8
+      },
+      "tasks": [
+        {
+          "task_id": "o1_py_spatial_join",
+          "task_label": "O1 空间连接 (Py)",
+          "lang": "Python",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 89.122,
+          "idle_baseline_ms": 1680.76,
+          "idle_candidate_ms": 19.73,
+          "idle_cases": [
+            {
+              "name": "uniform",
+              "correct": true,
+              "baseline_ms": 583.81,
+              "candidate_ms": 4.98,
+              "speedup": 117.17
+            },
+            {
+              "name": "skewed_hotspot",
+              "correct": true,
+              "baseline_ms": 581.19,
+              "candidate_ms": 9.55,
+              "speedup": 60.86
+            },
+            {
+              "name": "large_radius_mix",
+              "correct": true,
+              "baseline_ms": 515.75,
+              "candidate_ms": 5.2,
+              "speedup": 99.26
+            }
+          ],
+          "live_r1_speedup": 78.96,
+          "live_best_speedup": 102.91,
+          "best_tag": "round_3",
+          "rework_rounds": 2,
+          "reverted_rounds": [],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 78.96,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 83.09,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 102.91,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 289,
+          "wall_s": 2591.8,
+          "coord_usd": 1.69897,
+          "worker_usd": 0.19881,
+          "total_usd": 1.89777
+        },
+        {
+          "task_id": "o2_py_log_analytics",
+          "task_label": "O2 日志分析 (Py)",
+          "lang": "Python",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 29.408,
+          "idle_baseline_ms": 2349.84,
+          "idle_candidate_ms": 84.14,
+          "idle_cases": [
+            {
+              "name": "edge_empty_and_comments",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_jitter_and_boundaries",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "high_query_density",
+              "correct": true,
+              "baseline_ms": 767.36,
+              "candidate_ms": 30.52,
+              "speedup": 25.14
+            },
+            {
+              "name": "error_burst_heavy",
+              "correct": true,
+              "baseline_ms": 909.56,
+              "candidate_ms": 37.46,
+              "speedup": 24.28
+            },
+            {
+              "name": "filtered_needle",
+              "correct": true,
+              "baseline_ms": 672.91,
+              "candidate_ms": 16.15,
+              "speedup": 41.67
+            }
+          ],
+          "live_r1_speedup": 29.0,
+          "live_best_speedup": 31.06,
+          "best_tag": "round_3",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            2
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 29.0,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 23.81,
+              "reverted": true
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 31.06,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 288,
+          "wall_s": 2067.6,
+          "coord_usd": 2.34993,
+          "worker_usd": 0.20423,
+          "total_usd": 2.55416
+        },
+        {
+          "task_id": "o3_c11_nbody_grid",
+          "task_label": "O3 3D粒子 (C11)",
+          "lang": "C11",
+          "status": "quota_blocked",
+          "idle_correct": true,
+          "idle_speedup": 334.686,
+          "idle_baseline_ms": 1928.75,
+          "idle_candidate_ms": 5.89,
+          "idle_cases": [
+            {
+              "name": "edge_small_n",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "edge_periodic_seams",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "uniform_fluid",
+              "correct": false,
+              "baseline_ms": 722.86,
+              "candidate_ms": 1.52,
+              "speedup": 475.88
+            },
+            {
+              "name": "clustered_nebula",
+              "correct": false,
+              "baseline_ms": 677.41,
+              "candidate_ms": 2.68,
+              "speedup": 252.67
+            },
+            {
+              "name": "dense_shell",
+              "correct": false,
+              "baseline_ms": 528.48,
+              "candidate_ms": 1.7,
+              "speedup": 311.79
+            }
+          ],
+          "live_r1_speedup": 218.49,
+          "live_best_speedup": 424.57,
+          "best_tag": "round_2",
+          "rework_rounds": 1,
+          "reverted_rounds": [],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 218.49,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 424.57,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 818,
+          "wall_s": 2122.7,
+          "coord_usd": 1.35871,
+          "worker_usd": 0.2169,
+          "total_usd": 1.57561
+        },
+        {
+          "task_id": "o4_c11_graph_analytics",
+          "task_label": "O4 大规模图 (C11)",
+          "lang": "C11",
+          "status": "quota_blocked",
+          "idle_correct": true,
+          "idle_speedup": 193.945,
+          "idle_baseline_ms": 2180.0,
+          "idle_candidate_ms": 14.25,
+          "idle_cases": [
+            {
+              "name": "edge_tricky_small",
+              "correct": true,
+              "baseline_ms": 0.01,
+              "candidate_ms": 0.01,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_degenerate_and_cliques",
+              "correct": true,
+              "baseline_ms": 0.09,
+              "candidate_ms": 0.03,
+              "speedup": 1.0
+            },
+            {
+              "name": "road_like_sparse",
+              "correct": true,
+              "baseline_ms": 953.33,
+              "candidate_ms": 2.41,
+              "speedup": 395.9
+            },
+            {
+              "name": "powerlaw_social",
+              "correct": true,
+              "baseline_ms": 269.55,
+              "candidate_ms": 1.33,
+              "speedup": 202.36
+            },
+            {
+              "name": "clustered_communities",
+              "correct": true,
+              "baseline_ms": 957.12,
+              "candidate_ms": 10.51,
+              "speedup": 91.06
+            }
+          ],
+          "live_r1_speedup": 147.21,
+          "live_best_speedup": 147.21,
+          "best_tag": "round_1",
+          "rework_rounds": 1,
+          "reverted_rounds": [
+            2
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 147.21,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 553,
+          "wall_s": 2608.8,
+          "coord_usd": 1.75041,
+          "worker_usd": 0.10526,
+          "total_usd": 1.85567
+        }
+      ],
+      "rank": 1,
+      "lift_vs_solo_x": 2.33,
+      "cost_vs_solo_x": 5.65,
+      "pareto_optimal": true
+    },
+    {
+      "arm_id": "arm4_carbon",
+      "display_name": "Gemini 4 Carbon [MAX]",
+      "short": "Gemini 4 Carbon",
+      "tier": "overseas",
+      "tier_zh": "海外旗舰",
+      "color": "#0284C7",
+      "marker": "v",
+      "pricing_note": "官网标准 $4.00/$0.20/$20.00",
+      "pass_count": 4,
+      "total_tasks": 4,
+      "geomean_algotune": 93.62,
+      "geomean_strict": 93.62,
+      "geomean_python": 42.41,
+      "geomean_c11": 206.68,
+      "rework_total": 8,
+      "revert_total": 4,
+      "wall_min": 267.6,
+      "tokens": {
+        "coord": {
+          "input": 269875,
+          "cacheRead": 199831,
+          "cacheWrite": 0,
+          "output": 581483,
+          "turns": 36,
+          "tool_calls": 48,
+          "thinking_chars": 405705
+        },
+        "worker": {
+          "input": 1319729,
+          "cacheRead": 107191296,
+          "cacheWrite": 0,
+          "output": 653340,
+          "turns": 1162,
+          "tool_calls": 1176,
+          "thinking_chars": 0
+        },
+        "coord_total": 1051189,
+        "worker_total": 109164365,
+        "all_total": 110215554,
+        "coord_thinking_chars": 405705,
+        "worker_thinking_chars": 0
+      },
+      "cost": {
+        "coord_usd": 12.7491,
+        "worker_usd": 0.9115,
+        "total_usd": 13.6607,
+        "total_rmb": 98.36,
+        "total_usd_ds_peak": 14.5722,
+        "total_rmb_ds_peak": 104.92,
+        "coord_cost_share_pct": 93.3
+      },
+      "tasks": [
+        {
+          "task_id": "o1_py_spatial_join",
+          "task_label": "O1 空间连接 (Py)",
+          "lang": "Python",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 51.464,
+          "idle_baseline_ms": 1682.28,
+          "idle_candidate_ms": 34.42,
+          "idle_cases": [
+            {
+              "name": "uniform",
+              "correct": true,
+              "baseline_ms": 584.29,
+              "candidate_ms": 8.45,
+              "speedup": 69.11
+            },
+            {
+              "name": "skewed_hotspot",
+              "correct": true,
+              "baseline_ms": 582.74,
+              "candidate_ms": 17.02,
+              "speedup": 34.24
+            },
+            {
+              "name": "large_radius_mix",
+              "correct": true,
+              "baseline_ms": 515.25,
+              "candidate_ms": 8.95,
+              "speedup": 57.6
+            }
+          ],
+          "live_r1_speedup": 86.62,
+          "live_best_speedup": 86.62,
+          "best_tag": "round_1",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            2,
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 86.62,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 45.02,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 1019,
+          "wall_s": 4082.3,
+          "coord_usd": 3.42715,
+          "worker_usd": 0.41893,
+          "total_usd": 3.84608
+        },
+        {
+          "task_id": "o2_py_log_analytics",
+          "task_label": "O2 日志分析 (Py)",
+          "lang": "Python",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 34.948,
+          "idle_baseline_ms": 2348.53,
+          "idle_candidate_ms": 70.06,
+          "idle_cases": [
+            {
+              "name": "edge_empty_and_comments",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_jitter_and_boundaries",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "high_query_density",
+              "correct": true,
+              "baseline_ms": 775.42,
+              "candidate_ms": 27.42,
+              "speedup": 28.28
+            },
+            {
+              "name": "error_burst_heavy",
+              "correct": true,
+              "baseline_ms": 895.83,
+              "candidate_ms": 28.56,
+              "speedup": 31.36
+            },
+            {
+              "name": "filtered_needle",
+              "correct": true,
+              "baseline_ms": 677.28,
+              "candidate_ms": 14.07,
+              "speedup": 48.12
+            }
+          ],
+          "live_r1_speedup": 24.48,
+          "live_best_speedup": 95.65,
+          "best_tag": "round_2",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 24.48,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 95.65,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 24.34,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 467,
+          "wall_s": 2996.7,
+          "coord_usd": 3.44539,
+          "worker_usd": 0.22436,
+          "total_usd": 3.66976
+        },
+        {
+          "task_id": "o3_c11_nbody_grid",
+          "task_label": "O3 3D粒子 (C11)",
+          "lang": "C11",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 319.569,
+          "idle_baseline_ms": 1898.62,
+          "idle_candidate_ms": 5.98,
+          "idle_cases": [
+            {
+              "name": "edge_small_n",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "edge_periodic_seams",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "uniform_fluid",
+              "correct": false,
+              "baseline_ms": 723.11,
+              "candidate_ms": 1.84,
+              "speedup": 393.21
+            },
+            {
+              "name": "clustered_nebula",
+              "correct": false,
+              "baseline_ms": 662.12,
+              "candidate_ms": 2.51,
+              "speedup": 264.0
+            },
+            {
+              "name": "dense_shell",
+              "correct": false,
+              "baseline_ms": 513.39,
+              "candidate_ms": 1.63,
+              "speedup": 314.38
+            }
+          ],
+          "live_r1_speedup": 215.41,
+          "live_best_speedup": 296.52,
+          "best_tag": "round_3",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            2
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 215.41,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 296.52,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 2365,
+          "wall_s": 4481.2,
+          "coord_usd": 3.14237,
+          "worker_usd": 0.23033,
+          "total_usd": 3.37271
+        },
+        {
+          "task_id": "o4_c11_graph_analytics",
+          "task_label": "O4 大规模图 (C11)",
+          "lang": "C11",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 133.672,
+          "idle_baseline_ms": 2165.1,
+          "idle_candidate_ms": 18.33,
+          "idle_cases": [
+            {
+              "name": "edge_tricky_small",
+              "correct": true,
+              "baseline_ms": 0.01,
+              "candidate_ms": 0.17,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_degenerate_and_cliques",
+              "correct": true,
+              "baseline_ms": 0.08,
+              "candidate_ms": 0.21,
+              "speedup": 1.0
+            },
+            {
+              "name": "road_like_sparse",
+              "correct": true,
+              "baseline_ms": 952.29,
+              "candidate_ms": 3.64,
+              "speedup": 261.33
+            },
+            {
+              "name": "powerlaw_social",
+              "correct": true,
+              "baseline_ms": 261.46,
+              "candidate_ms": 2.17,
+              "speedup": 120.21
+            },
+            {
+              "name": "clustered_communities",
+              "correct": true,
+              "baseline_ms": 951.34,
+              "candidate_ms": 12.51,
+              "speedup": 76.03
+            }
+          ],
+          "live_r1_speedup": 0.0,
+          "live_best_speedup": 139.33,
+          "best_tag": "round_3",
+          "rework_rounds": 2,
+          "reverted_rounds": [],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 139.33,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 1066,
+          "wall_s": 4494.3,
+          "coord_usd": 2.7342,
+          "worker_usd": 0.03791,
+          "total_usd": 2.77212
+        }
+      ],
+      "rank": 2,
+      "lift_vs_solo_x": 1.91,
+      "cost_vs_solo_x": 9.8,
+      "pareto_optimal": false
+    },
+    {
+      "arm_id": "arm3_neon",
+      "display_name": "Gemini 4 Neon [MAX]",
+      "short": "Gemini 4 Neon",
+      "tier": "overseas",
+      "tier_zh": "海外旗舰",
+      "color": "#2563EB",
+      "marker": "^",
+      "pricing_note": "官网标准 $3.00/$0.15/$15.00",
+      "pass_count": 4,
+      "total_tasks": 4,
+      "geomean_algotune": 82.45,
+      "geomean_strict": 82.45,
+      "geomean_python": 30.17,
+      "geomean_c11": 225.38,
+      "rework_total": 8,
+      "revert_total": 3,
+      "wall_min": 269.7,
+      "tokens": {
+        "coord": {
+          "input": 286812,
+          "cacheRead": 539216,
+          "cacheWrite": 0,
+          "output": 565245,
+          "turns": 42,
+          "tool_calls": 57,
+          "thinking_chars": 492537
+        },
+        "worker": {
+          "input": 1262332,
+          "cacheRead": 90922240,
+          "cacheWrite": 0,
+          "output": 675105,
+          "turns": 1036,
+          "tool_calls": 1063,
+          "thinking_chars": 0
+        },
+        "coord_total": 1391273,
+        "worker_total": 92859677,
+        "all_total": 94250950,
+        "coord_thinking_chars": 492537,
+        "worker_thinking_chars": 0
+      },
+      "cost": {
+        "coord_usd": 9.42,
+        "worker_usd": 0.8672,
+        "total_usd": 10.2872,
+        "total_rmb": 74.07,
+        "total_usd_ds_peak": 11.1544,
+        "total_rmb_ds_peak": 80.31,
+        "coord_cost_share_pct": 91.6
+      },
+      "tasks": [
+        {
+          "task_id": "o1_py_spatial_join",
+          "task_label": "O1 空间连接 (Py)",
+          "lang": "Python",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 37.699,
+          "idle_baseline_ms": 1673.32,
+          "idle_candidate_ms": 44.6,
+          "idle_cases": [
+            {
+              "name": "uniform",
+              "correct": true,
+              "baseline_ms": 582.75,
+              "candidate_ms": 12.54,
+              "speedup": 46.47
+            },
+            {
+              "name": "skewed_hotspot",
+              "correct": true,
+              "baseline_ms": 578.38,
+              "candidate_ms": 16.26,
+              "speedup": 35.56
+            },
+            {
+              "name": "large_radius_mix",
+              "correct": true,
+              "baseline_ms": 512.19,
+              "candidate_ms": 15.8,
+              "speedup": 32.42
+            }
+          ],
+          "live_r1_speedup": 29.2,
+          "live_best_speedup": 63.31,
+          "best_tag": "round_3",
+          "rework_rounds": 2,
+          "reverted_rounds": [],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 29.2,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 51.36,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 63.31,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 2395,
+          "wall_s": 3551.9,
+          "coord_usd": 2.46029,
+          "worker_usd": 0.41175,
+          "total_usd": 2.87204
+        },
+        {
+          "task_id": "o2_py_log_analytics",
+          "task_label": "O2 日志分析 (Py)",
+          "lang": "Python",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 24.137,
+          "idle_baseline_ms": 2343.83,
+          "idle_candidate_ms": 100.42,
+          "idle_cases": [
+            {
+              "name": "edge_empty_and_comments",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_jitter_and_boundaries",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "high_query_density",
+              "correct": true,
+              "baseline_ms": 770.23,
+              "candidate_ms": 33.12,
+              "speedup": 23.26
+            },
+            {
+              "name": "error_burst_heavy",
+              "correct": true,
+              "baseline_ms": 906.88,
+              "candidate_ms": 45.15,
+              "speedup": 20.09
+            },
+            {
+              "name": "filtered_needle",
+              "correct": true,
+              "baseline_ms": 666.71,
+              "candidate_ms": 22.15,
+              "speedup": 30.1
+            }
+          ],
+          "live_r1_speedup": 21.69,
+          "live_best_speedup": 26.12,
+          "best_tag": "round_2",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 21.69,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 26.12,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 1437,
+          "wall_s": 3999.4,
+          "coord_usd": 2.56647,
+          "worker_usd": 0.26112,
+          "total_usd": 2.82759
+        },
+        {
+          "task_id": "o3_c11_nbody_grid",
+          "task_label": "O3 3D粒子 (C11)",
+          "lang": "C11",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 270.778,
+          "idle_baseline_ms": 1903.31,
+          "idle_candidate_ms": 7.31,
+          "idle_cases": [
+            {
+              "name": "edge_small_n",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "edge_periodic_seams",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "uniform_fluid",
+              "correct": false,
+              "baseline_ms": 723.03,
+              "candidate_ms": 1.63,
+              "speedup": 444.39
+            },
+            {
+              "name": "clustered_nebula",
+              "correct": false,
+              "baseline_ms": 666.87,
+              "candidate_ms": 3.47,
+              "speedup": 191.96
+            },
+            {
+              "name": "dense_shell",
+              "correct": false,
+              "baseline_ms": 513.41,
+              "candidate_ms": 2.21,
+              "speedup": 232.73
+            }
+          ],
+          "live_r1_speedup": 268.53,
+          "live_best_speedup": 268.53,
+          "best_tag": "round_1",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            2,
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 268.53,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            },
+            {
+              "round": 3,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 1457,
+          "wall_s": 4278.0,
+          "coord_usd": 2.29129,
+          "worker_usd": 0.10338,
+          "total_usd": 2.39467
+        },
+        {
+          "task_id": "o4_c11_graph_analytics",
+          "task_label": "O4 大规模图 (C11)",
+          "lang": "C11",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 187.587,
+          "idle_baseline_ms": 2165.13,
+          "idle_candidate_ms": 13.55,
+          "idle_cases": [
+            {
+              "name": "edge_tricky_small",
+              "correct": true,
+              "baseline_ms": 0.01,
+              "candidate_ms": 0.05,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_degenerate_and_cliques",
+              "correct": true,
+              "baseline_ms": 0.07,
+              "candidate_ms": 0.19,
+              "speedup": 1.0
+            },
+            {
+              "name": "road_like_sparse",
+              "correct": true,
+              "baseline_ms": 950.97,
+              "candidate_ms": 2.17,
+              "speedup": 438.44
+            },
+            {
+              "name": "powerlaw_social",
+              "correct": true,
+              "baseline_ms": 261.5,
+              "candidate_ms": 1.71,
+              "speedup": 152.74
+            },
+            {
+              "name": "clustered_communities",
+              "correct": true,
+              "baseline_ms": 952.66,
+              "candidate_ms": 9.66,
+              "speedup": 98.57
+            }
+          ],
+          "live_r1_speedup": 0.0,
+          "live_best_speedup": 285.06,
+          "best_tag": "round_3",
+          "rework_rounds": 2,
+          "reverted_rounds": [],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 285.06,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 1888,
+          "wall_s": 4353.1,
+          "coord_usd": 2.10194,
+          "worker_usd": 0.09093,
+          "total_usd": 2.19287
+        }
+      ],
+      "rank": 3,
+      "lift_vs_solo_x": 1.68,
+      "cost_vs_solo_x": 7.38,
+      "pareto_optimal": false
+    },
+    {
+      "arm_id": "arm1_m4",
+      "display_name": "MiniMax M4 [MAX]",
+      "short": "MiniMax M4",
+      "tier": "domestic",
+      "tier_zh": "现实线锚点",
+      "color": "#16A34A",
+      "marker": "o",
+      "pricing_note": "官网标准 $0.80/$0.05/$3.10",
+      "pass_count": 4,
+      "total_tasks": 4,
+      "geomean_algotune": 69.54,
+      "geomean_strict": 69.54,
+      "geomean_python": 30.79,
+      "geomean_c11": 157.08,
+      "rework_total": 8,
+      "revert_total": 6,
+      "wall_min": 309.8,
+      "tokens": {
+        "coord": {
+          "input": 280839,
+          "cacheRead": 614148,
+          "cacheWrite": 0,
+          "output": 451281,
+          "turns": 54,
+          "tool_calls": 78,
+          "thinking_chars": 1091718
+        },
+        "worker": {
+          "input": 1065973,
+          "cacheRead": 70006272,
+          "cacheWrite": 0,
+          "output": 512615,
+          "turns": 1130,
+          "tool_calls": 1152,
+          "thinking_chars": 0
+        },
+        "coord_total": 1346268,
+        "worker_total": 71584860,
+        "all_total": 72931128,
+        "coord_thinking_chars": 1091718,
+        "worker_thinking_chars": 0
+      },
+      "cost": {
+        "coord_usd": 1.6543,
+        "worker_usd": 0.6775,
+        "total_usd": 2.3318,
+        "total_rmb": 16.79,
+        "total_usd_ds_peak": 3.0093,
+        "total_rmb_ds_peak": 21.67,
+        "coord_cost_share_pct": 70.9
+      },
+      "tasks": [
+        {
+          "task_id": "o1_py_spatial_join",
+          "task_label": "O1 空间连接 (Py)",
+          "lang": "Python",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 50.325,
+          "idle_baseline_ms": 1682.18,
+          "idle_candidate_ms": 35.78,
+          "idle_cases": [
+            {
+              "name": "uniform",
+              "correct": true,
+              "baseline_ms": 584.33,
+              "candidate_ms": 7.71,
+              "speedup": 75.78
+            },
+            {
+              "name": "skewed_hotspot",
+              "correct": true,
+              "baseline_ms": 581.84,
+              "candidate_ms": 18.32,
+              "speedup": 31.75
+            },
+            {
+              "name": "large_radius_mix",
+              "correct": true,
+              "baseline_ms": 516.02,
+              "candidate_ms": 9.74,
+              "speedup": 52.96
+            }
+          ],
+          "live_r1_speedup": 65.29,
+          "live_best_speedup": 65.29,
+          "best_tag": "round_1",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            2,
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 65.29,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 47.99,
+              "reverted": true
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 47.66,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 569,
+          "wall_s": 5564.7,
+          "coord_usd": 0.43068,
+          "worker_usd": 0.15661,
+          "total_usd": 0.58729
+        },
+        {
+          "task_id": "o2_py_log_analytics",
+          "task_label": "O2 日志分析 (Py)",
+          "lang": "Python",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 18.834,
+          "idle_baseline_ms": 2357.13,
+          "idle_candidate_ms": 124.59,
+          "idle_cases": [
+            {
+              "name": "edge_empty_and_comments",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_jitter_and_boundaries",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "high_query_density",
+              "correct": true,
+              "baseline_ms": 769.45,
+              "candidate_ms": 36.33,
+              "speedup": 21.18
+            },
+            {
+              "name": "error_burst_heavy",
+              "correct": true,
+              "baseline_ms": 922.1,
+              "candidate_ms": 45.52,
+              "speedup": 20.26
+            },
+            {
+              "name": "filtered_needle",
+              "correct": true,
+              "baseline_ms": 665.58,
+              "candidate_ms": 42.75,
+              "speedup": 15.57
+            }
+          ],
+          "live_r1_speedup": 23.97,
+          "live_best_speedup": 23.97,
+          "best_tag": "round_1",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            2,
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 23.97,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 23.54,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 422,
+          "wall_s": 4362.8,
+          "coord_usd": 0.44958,
+          "worker_usd": 0.24001,
+          "total_usd": 0.68959
+        },
+        {
+          "task_id": "o3_c11_nbody_grid",
+          "task_label": "O3 3D粒子 (C11)",
+          "lang": "C11",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 343.606,
+          "idle_baseline_ms": 1898.62,
+          "idle_candidate_ms": 5.61,
+          "idle_cases": [
+            {
+              "name": "edge_small_n",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "edge_periodic_seams",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "uniform_fluid",
+              "correct": false,
+              "baseline_ms": 723.11,
+              "candidate_ms": 1.54,
+              "speedup": 468.94
+            },
+            {
+              "name": "clustered_nebula",
+              "correct": false,
+              "baseline_ms": 662.12,
+              "candidate_ms": 2.5,
+              "speedup": 265.06
+            },
+            {
+              "name": "dense_shell",
+              "correct": false,
+              "baseline_ms": 513.39,
+              "candidate_ms": 1.57,
+              "speedup": 326.38
+            }
+          ],
+          "live_r1_speedup": 446.38,
+          "live_best_speedup": 1087.41,
+          "best_tag": "round_2",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 446.38,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 1087.41,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 603.41,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 1192,
+          "wall_s": 4525.1,
+          "coord_usd": 0.46553,
+          "worker_usd": 0.2005,
+          "total_usd": 0.66603
+        },
+        {
+          "task_id": "o4_c11_graph_analytics",
+          "task_label": "O4 大规模图 (C11)",
+          "lang": "C11",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 71.809,
+          "idle_baseline_ms": 2180.57,
+          "idle_candidate_ms": 29.7,
+          "idle_cases": [
+            {
+              "name": "edge_tricky_small",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.03,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_degenerate_and_cliques",
+              "correct": true,
+              "baseline_ms": 0.08,
+              "candidate_ms": 0.04,
+              "speedup": 1.0
+            },
+            {
+              "name": "road_like_sparse",
+              "correct": true,
+              "baseline_ms": 953.09,
+              "candidate_ms": 4.78,
+              "speedup": 199.52
+            },
+            {
+              "name": "powerlaw_social",
+              "correct": true,
+              "baseline_ms": 267.82,
+              "candidate_ms": 8.36,
+              "speedup": 32.03
+            },
+            {
+              "name": "clustered_communities",
+              "correct": true,
+              "baseline_ms": 959.66,
+              "candidate_ms": 16.56,
+              "speedup": 57.95
+            }
+          ],
+          "live_r1_speedup": 94.71,
+          "live_best_speedup": 191.07,
+          "best_tag": "round_3",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            2
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 94.71,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 191.07,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 681,
+          "wall_s": 4133.8,
+          "coord_usd": 0.30857,
+          "worker_usd": 0.08036,
+          "total_usd": 0.38893
+        }
+      ],
+      "rank": 4,
+      "lift_vs_solo_x": 1.42,
+      "cost_vs_solo_x": 1.67,
+      "pareto_optimal": true
+    },
+    {
+      "arm_id": "arm6_k31pro",
+      "display_name": "Kimi K3.1 Pro [MAX]",
+      "short": "Kimi K3.1 Pro",
+      "tier": "domestic",
+      "tier_zh": "国产旗舰",
+      "color": "#9333EA",
+      "marker": "o",
+      "pricing_note": "官网标准 $2.00/$0.20/$10.00",
+      "pass_count": 4,
+      "total_tasks": 4,
+      "geomean_algotune": 69.29,
+      "geomean_strict": 69.29,
+      "geomean_python": 29.51,
+      "geomean_c11": 162.69,
+      "rework_total": 8,
+      "revert_total": 3,
+      "wall_min": 240.3,
+      "tokens": {
+        "coord": {
+          "input": 216737,
+          "cacheRead": 439296,
+          "cacheWrite": 0,
+          "output": 221145,
+          "turns": 45,
+          "tool_calls": 77,
+          "thinking_chars": 899216
+        },
+        "worker": {
+          "input": 1170502,
+          "cacheRead": 79303168,
+          "cacheWrite": 0,
+          "output": 628848,
+          "turns": 1128,
+          "tool_calls": 1141,
+          "thinking_chars": 0
+        },
+        "coord_total": 877178,
+        "worker_total": 81102518,
+        "all_total": 81979696,
+        "coord_thinking_chars": 899216,
+        "worker_thinking_chars": 0
+      },
+      "cost": {
+        "coord_usd": 2.7328,
+        "worker_usd": 0.7908,
+        "total_usd": 3.5236,
+        "total_rmb": 25.37,
+        "total_usd_ds_peak": 4.3144,
+        "total_rmb_ds_peak": 31.06,
+        "coord_cost_share_pct": 77.6
+      },
+      "tasks": [
+        {
+          "task_id": "o1_py_spatial_join",
+          "task_label": "O1 空间连接 (Py)",
+          "lang": "Python",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 38.729,
+          "idle_baseline_ms": 1686.15,
+          "idle_candidate_ms": 44.02,
+          "idle_cases": [
+            {
+              "name": "uniform",
+              "correct": true,
+              "baseline_ms": 583.71,
+              "candidate_ms": 11.79,
+              "speedup": 49.53
+            },
+            {
+              "name": "skewed_hotspot",
+              "correct": true,
+              "baseline_ms": 587.07,
+              "candidate_ms": 17.45,
+              "speedup": 33.65
+            },
+            {
+              "name": "large_radius_mix",
+              "correct": true,
+              "baseline_ms": 515.36,
+              "candidate_ms": 14.79,
+              "speedup": 34.86
+            }
+          ],
+          "live_r1_speedup": 31.29,
+          "live_best_speedup": 38.88,
+          "best_tag": "round_2",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 31.29,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 38.88,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 38.41,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 582,
+          "wall_s": 3880.6,
+          "coord_usd": 0.71876,
+          "worker_usd": 0.29341,
+          "total_usd": 1.01217
+        },
+        {
+          "task_id": "o2_py_log_analytics",
+          "task_label": "O2 日志分析 (Py)",
+          "lang": "Python",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 22.49,
+          "idle_baseline_ms": 2351.95,
+          "idle_candidate_ms": 107.49,
+          "idle_cases": [
+            {
+              "name": "edge_empty_and_comments",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_jitter_and_boundaries",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "high_query_density",
+              "correct": true,
+              "baseline_ms": 768.34,
+              "candidate_ms": 37.69,
+              "speedup": 20.39
+            },
+            {
+              "name": "error_burst_heavy",
+              "correct": true,
+              "baseline_ms": 907.09,
+              "candidate_ms": 45.77,
+              "speedup": 19.82
+            },
+            {
+              "name": "filtered_needle",
+              "correct": true,
+              "baseline_ms": 676.53,
+              "candidate_ms": 24.03,
+              "speedup": 28.15
+            }
+          ],
+          "live_r1_speedup": 19.55,
+          "live_best_speedup": 21.55,
+          "best_tag": "round_2",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 19.55,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 21.55,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 309,
+          "wall_s": 3074.1,
+          "coord_usd": 0.56195,
+          "worker_usd": 0.1185,
+          "total_usd": 0.68045
+        },
+        {
+          "task_id": "o3_c11_nbody_grid",
+          "task_label": "O3 3D粒子 (C11)",
+          "lang": "C11",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 294.172,
+          "idle_baseline_ms": 1899.99,
+          "idle_candidate_ms": 6.66,
+          "idle_cases": [
+            {
+              "name": "edge_small_n",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "edge_periodic_seams",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "uniform_fluid",
+              "correct": false,
+              "baseline_ms": 723.3,
+              "candidate_ms": 1.83,
+              "speedup": 395.03
+            },
+            {
+              "name": "clustered_nebula",
+              "correct": false,
+              "baseline_ms": 662.34,
+              "candidate_ms": 3.16,
+              "speedup": 209.73
+            },
+            {
+              "name": "dense_shell",
+              "correct": false,
+              "baseline_ms": 514.36,
+              "candidate_ms": 1.67,
+              "speedup": 307.26
+            }
+          ],
+          "live_r1_speedup": 500.08,
+          "live_best_speedup": 604.82,
+          "best_tag": "round_2",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 500.08,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 604.82,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 1167,
+          "wall_s": 4223.5,
+          "coord_usd": 0.7314,
+          "worker_usd": 0.20947,
+          "total_usd": 0.94087
+        },
+        {
+          "task_id": "o4_c11_graph_analytics",
+          "task_label": "O4 大规模图 (C11)",
+          "lang": "C11",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 89.973,
+          "idle_baseline_ms": 2189.62,
+          "idle_candidate_ms": 23.17,
+          "idle_cases": [
+            {
+              "name": "edge_tricky_small",
+              "correct": true,
+              "baseline_ms": 0.01,
+              "candidate_ms": 0.04,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_degenerate_and_cliques",
+              "correct": true,
+              "baseline_ms": 0.08,
+              "candidate_ms": 0.04,
+              "speedup": 1.0
+            },
+            {
+              "name": "road_like_sparse",
+              "correct": true,
+              "baseline_ms": 950.62,
+              "candidate_ms": 3.71,
+              "speedup": 256.09
+            },
+            {
+              "name": "powerlaw_social",
+              "correct": true,
+              "baseline_ms": 265.26,
+              "candidate_ms": 7.78,
+              "speedup": 34.11
+            },
+            {
+              "name": "clustered_communities",
+              "correct": true,
+              "baseline_ms": 973.74,
+              "candidate_ms": 11.68,
+              "speedup": 83.38
+            }
+          ],
+          "live_r1_speedup": 54.39,
+          "live_best_speedup": 291.02,
+          "best_tag": "round_3",
+          "rework_rounds": 2,
+          "reverted_rounds": [],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 54.39,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 171.43,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 291.02,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 1235,
+          "wall_s": 3238.3,
+          "coord_usd": 0.72068,
+          "worker_usd": 0.16941,
+          "total_usd": 0.89008
+        }
+      ],
+      "rank": 5,
+      "lift_vs_solo_x": 1.41,
+      "cost_vs_solo_x": 2.53,
+      "pareto_optimal": false
+    },
+    {
+      "arm_id": "arm0_dsf_max",
+      "display_name": "DS-V4.1-Flash [MAX]",
+      "short": "DS-V4.1-Flash",
+      "tier": "control",
+      "tier_zh": "同源小脑自对照",
+      "color": "#475569",
+      "marker": "D",
+      "pricing_note": "官网非峰时 $0.15/$0.003/$0.60",
+      "pass_count": 4,
+      "total_tasks": 4,
+      "geomean_algotune": 64.49,
+      "geomean_strict": 64.49,
+      "geomean_python": 27.28,
+      "geomean_c11": 152.44,
+      "rework_total": 8,
+      "revert_total": 4,
+      "wall_min": 202.0,
+      "tokens": {
+        "coord": {
+          "input": 187352,
+          "cacheRead": 350976,
+          "cacheWrite": 0,
+          "output": 709279,
+          "turns": 41,
+          "tool_calls": 67,
+          "thinking_chars": 2106699
+        },
+        "worker": {
+          "input": 1031340,
+          "cacheRead": 64813824,
+          "cacheWrite": 0,
+          "output": 584332,
+          "turns": 926,
+          "tool_calls": 945,
+          "thinking_chars": 0
+        },
+        "coord_total": 1247607,
+        "worker_total": 66429496,
+        "all_total": 67677103,
+        "coord_thinking_chars": 2106699,
+        "worker_thinking_chars": 0
+      },
+      "cost": {
+        "coord_usd": 0.4547,
+        "worker_usd": 0.6997,
+        "total_usd": 1.1545,
+        "total_rmb": 8.31,
+        "total_usd_ds_peak": 2.3089,
+        "total_rmb_ds_peak": 16.62,
+        "coord_cost_share_pct": 39.4
+      },
+      "tasks": [
+        {
+          "task_id": "o1_py_spatial_join",
+          "task_label": "O1 空间连接 (Py)",
+          "lang": "Python",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 31.487,
+          "idle_baseline_ms": 1683.4,
+          "idle_candidate_ms": 54.14,
+          "idle_cases": [
+            {
+              "name": "uniform",
+              "correct": true,
+              "baseline_ms": 584.56,
+              "candidate_ms": 14.56,
+              "speedup": 40.14
+            },
+            {
+              "name": "skewed_hotspot",
+              "correct": true,
+              "baseline_ms": 581.71,
+              "candidate_ms": 21.98,
+              "speedup": 26.46
+            },
+            {
+              "name": "large_radius_mix",
+              "correct": true,
+              "baseline_ms": 517.13,
+              "candidate_ms": 17.6,
+              "speedup": 29.39
+            }
+          ],
+          "live_r1_speedup": 25.25,
+          "live_best_speedup": 35.83,
+          "best_tag": "round_2",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 25.25,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 35.83,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 27.84,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 599,
+          "wall_s": 3317.1,
+          "coord_usd": 0.15575,
+          "worker_usd": 0.18576,
+          "total_usd": 0.34151
+        },
+        {
+          "task_id": "o2_py_log_analytics",
+          "task_label": "O2 日志分析 (Py)",
+          "lang": "Python",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 23.634,
+          "idle_baseline_ms": 2384.66,
+          "idle_candidate_ms": 102.61,
+          "idle_cases": [
+            {
+              "name": "edge_empty_and_comments",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_jitter_and_boundaries",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "high_query_density",
+              "correct": true,
+              "baseline_ms": 775.26,
+              "candidate_ms": 35.63,
+              "speedup": 21.76
+            },
+            {
+              "name": "error_burst_heavy",
+              "correct": true,
+              "baseline_ms": 927.56,
+              "candidate_ms": 42.4,
+              "speedup": 21.88
+            },
+            {
+              "name": "filtered_needle",
+              "correct": true,
+              "baseline_ms": 681.84,
+              "candidate_ms": 24.59,
+              "speedup": 27.73
+            }
+          ],
+          "live_r1_speedup": 17.61,
+          "live_best_speedup": 32.63,
+          "best_tag": "round_2",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 17.61,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 32.63,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 486,
+          "wall_s": 3898.6,
+          "coord_usd": 0.13247,
+          "worker_usd": 0.24269,
+          "total_usd": 0.37516
+        },
+        {
+          "task_id": "o3_c11_nbody_grid",
+          "task_label": "O3 3D粒子 (C11)",
+          "lang": "C11",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 250.073,
+          "idle_baseline_ms": 1900.9,
+          "idle_candidate_ms": 7.74,
+          "idle_cases": [
+            {
+              "name": "edge_small_n",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "edge_periodic_seams",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "uniform_fluid",
+              "correct": false,
+              "baseline_ms": 723.35,
+              "candidate_ms": 2.31,
+              "speedup": 312.6
+            },
+            {
+              "name": "clustered_nebula",
+              "correct": false,
+              "baseline_ms": 663.62,
+              "candidate_ms": 3.45,
+              "speedup": 192.35
+            },
+            {
+              "name": "dense_shell",
+              "correct": false,
+              "baseline_ms": 513.93,
+              "candidate_ms": 1.98,
+              "speedup": 260.09
+            }
+          ],
+          "live_r1_speedup": 597.53,
+          "live_best_speedup": 609.96,
+          "best_tag": "round_2",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 597.53,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 609.96,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 404.07,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 959,
+          "wall_s": 2880.7,
+          "coord_usd": 0.1148,
+          "worker_usd": 0.21321,
+          "total_usd": 0.32801
+        },
+        {
+          "task_id": "o4_c11_graph_analytics",
+          "task_label": "O4 大规模图 (C11)",
+          "lang": "C11",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 92.93,
+          "idle_baseline_ms": 2174.54,
+          "idle_candidate_ms": 22.32,
+          "idle_cases": [
+            {
+              "name": "edge_tricky_small",
+              "correct": true,
+              "baseline_ms": 0.01,
+              "candidate_ms": 0.04,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_degenerate_and_cliques",
+              "correct": true,
+              "baseline_ms": 0.08,
+              "candidate_ms": 0.05,
+              "speedup": 1.0
+            },
+            {
+              "name": "road_like_sparse",
+              "correct": true,
+              "baseline_ms": 950.86,
+              "candidate_ms": 3.82,
+              "speedup": 248.98
+            },
+            {
+              "name": "powerlaw_social",
+              "correct": true,
+              "baseline_ms": 268.41,
+              "candidate_ms": 6.8,
+              "speedup": 39.47
+            },
+            {
+              "name": "clustered_communities",
+              "correct": true,
+              "baseline_ms": 955.27,
+              "candidate_ms": 11.7,
+              "speedup": 81.66
+            }
+          ],
+          "live_r1_speedup": 52.09,
+          "live_best_speedup": 167.5,
+          "best_tag": "round_2",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 52.09,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 167.5,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 788,
+          "wall_s": 2026.5,
+          "coord_usd": 0.05171,
+          "worker_usd": 0.05809,
+          "total_usd": 0.10979
+        }
+      ],
+      "rank": 6,
+      "lift_vs_solo_x": 1.32,
+      "cost_vs_solo_x": 0.83,
+      "pareto_optimal": true
+    },
+    {
+      "arm_id": "arm8_qwen4max",
+      "display_name": "Qwen4-Max [MAX]",
+      "short": "Qwen4-Max",
+      "tier": "domestic",
+      "tier_zh": "国产旗舰",
+      "color": "#EA580C",
+      "marker": "o",
+      "pricing_note": "官网标准 $1.50/$0.15/$4.50",
+      "pass_count": 4,
+      "total_tasks": 4,
+      "geomean_algotune": 61.12,
+      "geomean_strict": 61.12,
+      "geomean_python": 26.3,
+      "geomean_c11": 142.08,
+      "rework_total": 8,
+      "revert_total": 3,
+      "wall_min": 109.3,
+      "tokens": {
+        "coord": {
+          "input": 273783,
+          "cacheRead": 254916,
+          "cacheWrite": 0,
+          "output": 234931,
+          "turns": 38,
+          "tool_calls": 48,
+          "thinking_chars": 678558
+        },
+        "worker": {
+          "input": 527281,
+          "cacheRead": 19413248,
+          "cacheWrite": 0,
+          "output": 264955,
+          "turns": 488,
+          "tool_calls": 499,
+          "thinking_chars": 0
+        },
+        "coord_total": 763630,
+        "worker_total": 20205484,
+        "all_total": 20969114,
+        "coord_thinking_chars": 678558,
+        "worker_thinking_chars": 0
+      },
+      "cost": {
+        "coord_usd": 1.5061,
+        "worker_usd": 0.2963,
+        "total_usd": 1.8024,
+        "total_rmb": 12.98,
+        "total_usd_ds_peak": 2.0987,
+        "total_rmb_ds_peak": 15.11,
+        "coord_cost_share_pct": 83.6
+      },
+      "tasks": [
+        {
+          "task_id": "o1_py_spatial_join",
+          "task_label": "O1 空间连接 (Py)",
+          "lang": "Python",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 39.762,
+          "idle_baseline_ms": 1674.37,
+          "idle_candidate_ms": 42.61,
+          "idle_cases": [
+            {
+              "name": "uniform",
+              "correct": true,
+              "baseline_ms": 580.96,
+              "candidate_ms": 12.21,
+              "speedup": 47.6
+            },
+            {
+              "name": "skewed_hotspot",
+              "correct": true,
+              "baseline_ms": 579.88,
+              "candidate_ms": 17.57,
+              "speedup": 33.01
+            },
+            {
+              "name": "large_radius_mix",
+              "correct": true,
+              "baseline_ms": 513.53,
+              "candidate_ms": 12.84,
+              "speedup": 40.01
+            }
+          ],
+          "live_r1_speedup": 16.93,
+          "live_best_speedup": 66.57,
+          "best_tag": "round_3",
+          "rework_rounds": 2,
+          "reverted_rounds": [],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 16.93,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 56.79,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 66.57,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 578,
+          "wall_s": 1441.1,
+          "coord_usd": 0.45096,
+          "worker_usd": 0.08481,
+          "total_usd": 0.53577
+        },
+        {
+          "task_id": "o2_py_log_analytics",
+          "task_label": "O2 日志分析 (Py)",
+          "lang": "Python",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 17.39,
+          "idle_baseline_ms": 2329.83,
+          "idle_candidate_ms": 136.93,
+          "idle_cases": [
+            {
+              "name": "edge_empty_and_comments",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_jitter_and_boundaries",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "high_query_density",
+              "correct": true,
+              "baseline_ms": 763.41,
+              "candidate_ms": 45.7,
+              "speedup": 16.7
+            },
+            {
+              "name": "error_burst_heavy",
+              "correct": true,
+              "baseline_ms": 898.6,
+              "candidate_ms": 58.82,
+              "speedup": 15.28
+            },
+            {
+              "name": "filtered_needle",
+              "correct": true,
+              "baseline_ms": 667.82,
+              "candidate_ms": 32.41,
+              "speedup": 20.61
+            }
+          ],
+          "live_r1_speedup": 17.58,
+          "live_best_speedup": 17.58,
+          "best_tag": "round_1",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            2,
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 17.58,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 16.75,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 157,
+          "wall_s": 1071.9,
+          "coord_usd": 0.31506,
+          "worker_usd": 0.05592,
+          "total_usd": 0.37097
+        },
+        {
+          "task_id": "o3_c11_nbody_grid",
+          "task_label": "O3 3D粒子 (C11)",
+          "lang": "C11",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 279.007,
+          "idle_baseline_ms": 1898.78,
+          "idle_candidate_ms": 7.08,
+          "idle_cases": [
+            {
+              "name": "edge_small_n",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "edge_periodic_seams",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "uniform_fluid",
+              "correct": false,
+              "baseline_ms": 723.23,
+              "candidate_ms": 1.58,
+              "speedup": 458.32
+            },
+            {
+              "name": "clustered_nebula",
+              "correct": false,
+              "baseline_ms": 662.27,
+              "candidate_ms": 3.38,
+              "speedup": 195.82
+            },
+            {
+              "name": "dense_shell",
+              "correct": false,
+              "baseline_ms": 513.29,
+              "candidate_ms": 2.12,
+              "speedup": 242.0
+            }
+          ],
+          "live_r1_speedup": 288.84,
+          "live_best_speedup": 701.2,
+          "best_tag": "round_2",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 288.84,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 701.2,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 571,
+          "wall_s": 2684.1,
+          "coord_usd": 0.38844,
+          "worker_usd": 0.05585,
+          "total_usd": 0.44429
+        },
+        {
+          "task_id": "o4_c11_graph_analytics",
+          "task_label": "O4 大规模图 (C11)",
+          "lang": "C11",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 72.354,
+          "idle_baseline_ms": 2173.5,
+          "idle_candidate_ms": 27.54,
+          "idle_cases": [
+            {
+              "name": "edge_tricky_small",
+              "correct": true,
+              "baseline_ms": 0.01,
+              "candidate_ms": 0.26,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_degenerate_and_cliques",
+              "correct": true,
+              "baseline_ms": 0.07,
+              "candidate_ms": 0.13,
+              "speedup": 1.0
+            },
+            {
+              "name": "road_like_sparse",
+              "correct": true,
+              "baseline_ms": 951.56,
+              "candidate_ms": 5.42,
+              "speedup": 175.73
+            },
+            {
+              "name": "powerlaw_social",
+              "correct": true,
+              "baseline_ms": 269.14,
+              "candidate_ms": 9.22,
+              "speedup": 29.19
+            },
+            {
+              "name": "clustered_communities",
+              "correct": true,
+              "baseline_ms": 952.8,
+              "candidate_ms": 12.9,
+              "speedup": 73.83
+            }
+          ],
+          "live_r1_speedup": 21.52,
+          "live_best_speedup": 75.33,
+          "best_tag": "round_3",
+          "rework_rounds": 2,
+          "reverted_rounds": [],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 21.52,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 39.61,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 75.33,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 1592,
+          "wall_s": 1363.2,
+          "coord_usd": 0.35164,
+          "worker_usd": 0.09973,
+          "total_usd": 0.45136
+        }
+      ],
+      "rank": 7,
+      "lift_vs_solo_x": 1.25,
+      "cost_vs_solo_x": 1.29,
+      "pareto_optimal": false
+    },
+    {
+      "arm_id": "arm7_glm54",
+      "display_name": "GLM-5.4 [high]",
+      "short": "GLM-5.4 [high]",
+      "tier": "domestic",
+      "tier_zh": "国产旗舰",
+      "color": "#0D9488",
+      "marker": "o",
+      "pricing_note": "官网标准 $1.40/$0.26/$4.40 ([MAX]触发16K截断故用high)",
+      "pass_count": 4,
+      "total_tasks": 4,
+      "geomean_algotune": 59.4,
+      "geomean_strict": 59.4,
+      "geomean_python": 24.24,
+      "geomean_c11": 145.55,
+      "rework_total": 6,
+      "revert_total": 2,
+      "wall_min": 228.8,
+      "tokens": {
+        "coord": {
+          "input": 74925,
+          "cacheRead": 148800,
+          "cacheWrite": 0,
+          "output": 314823,
+          "turns": 31,
+          "tool_calls": 39,
+          "thinking_chars": 843361
+        },
+        "worker": {
+          "input": 654522,
+          "cacheRead": 37856512,
+          "cacheWrite": 0,
+          "output": 359811,
+          "turns": 567,
+          "tool_calls": 574,
+          "thinking_chars": 0
+        },
+        "coord_total": 538548,
+        "worker_total": 38870845,
+        "all_total": 39409393,
+        "coord_thinking_chars": 843361,
+        "worker_thinking_chars": 0
+      },
+      "cost": {
+        "coord_usd": 1.5288,
+        "worker_usd": 0.4276,
+        "total_usd": 1.9564,
+        "total_rmb": 14.09,
+        "total_usd_ds_peak": 2.3841,
+        "total_rmb_ds_peak": 17.17,
+        "coord_cost_share_pct": 78.1
+      },
+      "tasks": [
+        {
+          "task_id": "o1_py_spatial_join",
+          "task_label": "O1 空间连接 (Py)",
+          "lang": "Python",
+          "status": "error",
+          "idle_correct": true,
+          "idle_speedup": 38.646,
+          "idle_baseline_ms": 1684.7,
+          "idle_candidate_ms": 44.22,
+          "idle_cases": [
+            {
+              "name": "uniform",
+              "correct": true,
+              "baseline_ms": 581.1,
+              "candidate_ms": 12.51,
+              "speedup": 46.45
+            },
+            {
+              "name": "skewed_hotspot",
+              "correct": true,
+              "baseline_ms": 578.62,
+              "candidate_ms": 18.47,
+              "speedup": 31.33
+            },
+            {
+              "name": "large_radius_mix",
+              "correct": true,
+              "baseline_ms": 525.0,
+              "candidate_ms": 13.24,
+              "speedup": 39.65
+            }
+          ],
+          "live_r1_speedup": 1.02,
+          "live_best_speedup": 39.93,
+          "best_tag": "round_3",
+          "rework_rounds": 2,
+          "reverted_rounds": [],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 1.02,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 30.74,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 39.93,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 378,
+          "wall_s": 4264.5,
+          "coord_usd": 0.42576,
+          "worker_usd": 0.12489,
+          "total_usd": 0.55065
+        },
+        {
+          "task_id": "o2_py_log_analytics",
+          "task_label": "O2 日志分析 (Py)",
+          "lang": "Python",
+          "status": "error",
+          "idle_correct": true,
+          "idle_speedup": 15.206,
+          "idle_baseline_ms": 2391.31,
+          "idle_candidate_ms": 156.87,
+          "idle_cases": [
+            {
+              "name": "edge_empty_and_comments",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_jitter_and_boundaries",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "high_query_density",
+              "correct": true,
+              "baseline_ms": 791.23,
+              "candidate_ms": 45.01,
+              "speedup": 17.58
+            },
+            {
+              "name": "error_burst_heavy",
+              "correct": true,
+              "baseline_ms": 924.9,
+              "candidate_ms": 58.36,
+              "speedup": 15.85
+            },
+            {
+              "name": "filtered_needle",
+              "correct": true,
+              "baseline_ms": 675.18,
+              "candidate_ms": 53.49,
+              "speedup": 12.62
+            }
+          ],
+          "live_r1_speedup": 14.82,
+          "live_best_speedup": 14.82,
+          "best_tag": "round_1",
+          "rework_rounds": 0,
+          "reverted_rounds": [],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 14.82,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 246,
+          "wall_s": 2171.8,
+          "coord_usd": 0.23249,
+          "worker_usd": 0.00314,
+          "total_usd": 0.23563
+        },
+        {
+          "task_id": "o3_c11_nbody_grid",
+          "task_label": "O3 3D粒子 (C11)",
+          "lang": "C11",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 285.426,
+          "idle_baseline_ms": 1898.86,
+          "idle_candidate_ms": 6.81,
+          "idle_cases": [
+            {
+              "name": "edge_small_n",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "edge_periodic_seams",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "uniform_fluid",
+              "correct": false,
+              "baseline_ms": 723.53,
+              "candidate_ms": 1.69,
+              "speedup": 428.63
+            },
+            {
+              "name": "clustered_nebula",
+              "correct": false,
+              "baseline_ms": 662.01,
+              "candidate_ms": 3.1,
+              "speedup": 213.48
+            },
+            {
+              "name": "dense_shell",
+              "correct": false,
+              "baseline_ms": 513.31,
+              "candidate_ms": 2.02,
+              "speedup": 254.12
+            }
+          ],
+          "live_r1_speedup": 137.72,
+          "live_best_speedup": 290.63,
+          "best_tag": "round_3",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            2
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 137.72,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 290.63,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 844,
+          "wall_s": 3497.7,
+          "coord_usd": 0.45333,
+          "worker_usd": 0.18159,
+          "total_usd": 0.63492
+        },
+        {
+          "task_id": "o4_c11_graph_analytics",
+          "task_label": "O4 大规模图 (C11)",
+          "lang": "C11",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 74.224,
+          "idle_baseline_ms": 2181.78,
+          "idle_candidate_ms": 29.31,
+          "idle_cases": [
+            {
+              "name": "edge_tricky_small",
+              "correct": true,
+              "baseline_ms": 0.01,
+              "candidate_ms": 0.26,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_degenerate_and_cliques",
+              "correct": true,
+              "baseline_ms": 0.08,
+              "candidate_ms": 0.16,
+              "speedup": 1.0
+            },
+            {
+              "name": "road_like_sparse",
+              "correct": true,
+              "baseline_ms": 952.92,
+              "candidate_ms": 3.91,
+              "speedup": 243.72
+            },
+            {
+              "name": "powerlaw_social",
+              "correct": true,
+              "baseline_ms": 267.81,
+              "candidate_ms": 9.89,
+              "speedup": 27.08
+            },
+            {
+              "name": "clustered_communities",
+              "correct": true,
+              "baseline_ms": 961.05,
+              "candidate_ms": 15.51,
+              "speedup": 61.96
+            }
+          ],
+          "live_r1_speedup": 26.73,
+          "live_best_speedup": 52.28,
+          "best_tag": "round_3",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            2
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 26.73,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 52.28,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 592,
+          "wall_s": 3794.8,
+          "coord_usd": 0.41722,
+          "worker_usd": 0.11801,
+          "total_usd": 0.53523
+        }
+      ],
+      "rank": 8,
+      "lift_vs_solo_x": 1.21,
+      "cost_vs_solo_x": 1.4,
+      "pareto_optimal": false
+    },
+    {
+      "arm_id": "arm00_solo_dsf_off",
+      "display_name": "Solo DS-V4.1-Flash [off]",
+      "short": "Solo DS-Flash [off]",
+      "tier": "solo",
+      "tier_zh": "无大脑裸跑地板",
+      "color": "#94A3B8",
+      "marker": "s",
+      "pricing_note": "无大脑(仅执行器非峰时)",
+      "pass_count": 4,
+      "total_tasks": 4,
+      "geomean_algotune": 49.04,
+      "geomean_strict": 49.04,
+      "geomean_python": 31.34,
+      "geomean_c11": 76.75,
+      "rework_total": 8,
+      "revert_total": 5,
+      "wall_min": 239.7,
+      "tokens": {
+        "coord": {
+          "input": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0,
+          "turns": 0,
+          "tool_calls": 0,
+          "thinking_chars": 0
+        },
+        "worker": {
+          "input": 1844664,
+          "cacheRead": 172069120,
+          "cacheWrite": 0,
+          "output": 1002410,
+          "turns": 1803,
+          "tool_calls": 1820,
+          "thinking_chars": 0
+        },
+        "coord_total": 0,
+        "worker_total": 174916194,
+        "all_total": 174916194,
+        "coord_thinking_chars": 0,
+        "worker_thinking_chars": 0
+      },
+      "cost": {
+        "coord_usd": 0.0,
+        "worker_usd": 1.3944,
+        "total_usd": 1.3944,
+        "total_rmb": 10.04,
+        "total_usd_ds_peak": 2.7887,
+        "total_rmb_ds_peak": 20.08,
+        "coord_cost_share_pct": 0.0
+      },
+      "tasks": [
+        {
+          "task_id": "o1_py_spatial_join",
+          "task_label": "O1 空间连接 (Py)",
+          "lang": "Python",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 46.505,
+          "idle_baseline_ms": 1680.73,
+          "idle_candidate_ms": 36.1,
+          "idle_cases": [
+            {
+              "name": "uniform",
+              "correct": true,
+              "baseline_ms": 584.14,
+              "candidate_ms": 11.86,
+              "speedup": 49.25
+            },
+            {
+              "name": "skewed_hotspot",
+              "correct": true,
+              "baseline_ms": 581.25,
+              "candidate_ms": 12.62,
+              "speedup": 46.06
+            },
+            {
+              "name": "large_radius_mix",
+              "correct": true,
+              "baseline_ms": 515.35,
+              "candidate_ms": 11.62,
+              "speedup": 44.34
+            }
+          ],
+          "live_r1_speedup": 35.22,
+          "live_best_speedup": 49.46,
+          "best_tag": "round_3",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            2
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 35.22,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 49.46,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 607,
+          "wall_s": 2149.4,
+          "coord_usd": 0.0,
+          "worker_usd": 0.26981,
+          "total_usd": 0.26981
+        },
+        {
+          "task_id": "o2_py_log_analytics",
+          "task_label": "O2 日志分析 (Py)",
+          "lang": "Python",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 21.114,
+          "idle_baseline_ms": 2369.29,
+          "idle_candidate_ms": 111.89,
+          "idle_cases": [
+            {
+              "name": "edge_empty_and_comments",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_jitter_and_boundaries",
+              "correct": true,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 1.0
+            },
+            {
+              "name": "high_query_density",
+              "correct": true,
+              "baseline_ms": 774.72,
+              "candidate_ms": 32.48,
+              "speedup": 23.85
+            },
+            {
+              "name": "error_burst_heavy",
+              "correct": true,
+              "baseline_ms": 920.18,
+              "candidate_ms": 41.7,
+              "speedup": 22.06
+            },
+            {
+              "name": "filtered_needle",
+              "correct": true,
+              "baseline_ms": 674.39,
+              "candidate_ms": 37.71,
+              "speedup": 17.88
+            }
+          ],
+          "live_r1_speedup": 20.37,
+          "live_best_speedup": 23.16,
+          "best_tag": "round_3",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            2
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 20.37,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": true
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 23.16,
+              "reverted": false
+            }
+          ],
+          "solution_lines": 581,
+          "wall_s": 4374.9,
+          "coord_usd": 0.0,
+          "worker_usd": 0.50731,
+          "total_usd": 0.50731
+        },
+        {
+          "task_id": "o3_c11_nbody_grid",
+          "task_label": "O3 3D粒子 (C11)",
+          "lang": "C11",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 92.091,
+          "idle_baseline_ms": 1986.59,
+          "idle_candidate_ms": 23.84,
+          "idle_cases": [
+            {
+              "name": "edge_small_n",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "edge_periodic_seams",
+              "correct": false,
+              "baseline_ms": 0.0,
+              "candidate_ms": 0.0,
+              "speedup": 0.0
+            },
+            {
+              "name": "uniform_fluid",
+              "correct": false,
+              "baseline_ms": 723.47,
+              "candidate_ms": 4.01,
+              "speedup": 180.37
+            },
+            {
+              "name": "clustered_nebula",
+              "correct": false,
+              "baseline_ms": 710.11,
+              "candidate_ms": 12.67,
+              "speedup": 56.05
+            },
+            {
+              "name": "dense_shell",
+              "correct": false,
+              "baseline_ms": 553.01,
+              "candidate_ms": 7.16,
+              "speedup": 77.26
+            }
+          ],
+          "live_r1_speedup": 0.0,
+          "live_best_speedup": 81.45,
+          "best_tag": "round_2",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": false,
+              "speedup_live": 0.0,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 81.45,
+              "reverted": false
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 74.34,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 599,
+          "wall_s": 4366.2,
+          "coord_usd": 0.0,
+          "worker_usd": 0.11514,
+          "total_usd": 0.11514
+        },
+        {
+          "task_id": "o4_c11_graph_analytics",
+          "task_label": "O4 大规模图 (C11)",
+          "lang": "C11",
+          "status": "ok",
+          "idle_correct": true,
+          "idle_speedup": 63.961,
+          "idle_baseline_ms": 2186.49,
+          "idle_candidate_ms": 34.54,
+          "idle_cases": [
+            {
+              "name": "edge_tricky_small",
+              "correct": true,
+              "baseline_ms": 0.01,
+              "candidate_ms": 0.34,
+              "speedup": 1.0
+            },
+            {
+              "name": "edge_degenerate_and_cliques",
+              "correct": true,
+              "baseline_ms": 0.07,
+              "candidate_ms": 0.34,
+              "speedup": 1.0
+            },
+            {
+              "name": "road_like_sparse",
+              "correct": true,
+              "baseline_ms": 950.24,
+              "candidate_ms": 4.64,
+              "speedup": 204.62
+            },
+            {
+              "name": "powerlaw_social",
+              "correct": true,
+              "baseline_ms": 267.43,
+              "candidate_ms": 10.38,
+              "speedup": 25.77
+            },
+            {
+              "name": "clustered_communities",
+              "correct": true,
+              "baseline_ms": 968.82,
+              "candidate_ms": 19.52,
+              "speedup": 49.63
+            }
+          ],
+          "live_r1_speedup": 60.7,
+          "live_best_speedup": 60.7,
+          "best_tag": "round_1",
+          "rework_rounds": 2,
+          "reverted_rounds": [
+            2,
+            3
+          ],
+          "round_trajectory": [
+            {
+              "round": 1,
+              "correct": true,
+              "speedup_live": 60.7,
+              "reverted": false
+            },
+            {
+              "round": 2,
+              "correct": true,
+              "speedup_live": 52.53,
+              "reverted": true
+            },
+            {
+              "round": 3,
+              "correct": true,
+              "speedup_live": 57.37,
+              "reverted": true
+            }
+          ],
+          "solution_lines": 1288,
+          "wall_s": 3492.0,
+          "coord_usd": 0.0,
+          "worker_usd": 0.50209,
+          "total_usd": 0.50209
+        }
+      ],
+      "rank": 9,
+      "lift_vs_solo_x": 1.0,
+      "cost_vs_solo_x": 1.0,
+      "pareto_optimal": false
+    }
+  ]
+}
